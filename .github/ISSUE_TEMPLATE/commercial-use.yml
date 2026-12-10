@@ -1,11 +1,14 @@
-name: Commercial use enquiry
-description: You want to use this in your organisation or product.
+name: Using Azoth in your organisation
+description: Tell us how you use it, or ask for help.
 labels: ["commercial"]
 body:
+  - type: markdown
+    attributes:
+      value: Azoth is free to use, including commercially, under CC BY 4.0 (data) and Apache 2.0 (code). No permission is needed.
   - type: textarea
     id: use
     attributes:
-      label: How would you use it?
+      label: How are you using it, or what help would you like?
     validations:
       required: true
   - type: input
