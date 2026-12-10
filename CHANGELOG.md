@@ -9,4 +9,4 @@ First public draft.
 - 30 verification tools
 - Mapped to the EU AI Act, NIST AI RMF, ISO/IEC 42001, Singapore frameworks and the EU Product Liability Directive
 - Data in YAML, with scripts that validate it and build the workbook, CSVs and JSON
-- Read-only MCP server (code only, not yet hosted)
+- Read-only MCP server, hosted at https://mcp.alchemy.consulting/mcp

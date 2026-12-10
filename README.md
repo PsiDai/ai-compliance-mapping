@@ -27,9 +27,9 @@ Every mapping carries a fit rating or note and a check status.
 
 ## Get it
 
-- **Workbook and CSV files:** from [Releases](https://github.com/PsiDai/ai-compliance-mapping/releases), once the first release is published
+- **Workbook and CSV files:** from [Releases](https://github.com/PsiDai/ai-compliance-mapping/releases)
 - **Data:** the YAML files in [`data/`](data/) are the single source of truth
-- **MCP server:** code in [`mcp/`](mcp/), not yet hosted
+- **MCP server:** `https://mcp.alchemy.consulting/mcp` (read-only, no sign-in); code in [`mcp/`](mcp/)
 
 ## Build it yourself
 
