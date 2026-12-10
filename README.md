@@ -1,45 +1,72 @@
-# AI Compliance Mapping
+# <img src="assets/azoth-mark.svg" width="28" height="28" alt=""> Azoth: AI Compliance Mapping
 
-An open dataset that maps one control across the **EU AI Act**, **NIST AI RMF** and **ISO/IEC 42001**, with the evidence an auditor would ask for. In other words, an AI governance crosswalk built around the job people actually have: showing compliance.
+[![Azoth AI compliance mapping](https://img.shields.io/badge/Azoth-AI_compliance-c8a84b?labelColor=1a1030&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTg0YiI%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDQiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSAzMEg4NUw1MCA5MFoiLz48L2c%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iOSIgZmlsbD0iI2M4YTg0YiIvPjwvc3ZnPgo%3D)](https://alchemy.consulting/ai-compliance-mapping)
 
-**Status: being built now. Launch date to be confirmed.** Nothing here is a finished release yet.
+One minimum set of AI controls, mapped to the frameworks and regulation that ask for them, with the evidence that proves each one.
 
-Home page and progress: https://alchemy.consulting/ai-compliance-mapping
+**Status:** version 0.2, a draft for comment. Not yet reviewed enough to rely on.
 
-## What it will be
+Home: <https://alchemy.consulting/ai-compliance-mapping>
 
-- One control, mapped to the matching requirements in each framework, so you do the work once and evidence it three ways.
-- The evidence an auditor would ask for, listed against each control.
-- Machine-readable data (JSON/CSV) plus a plain-English view.
-- Versioned releases, with a change log of what moved and why.
+## What is in it
 
-## Scope
+- 35 controls in six MASTER-AI domains: Model Lifecycle, Algorithm Explainability, Supply Chain, Trusted Data, Engaged Humans, Risk Management
+- 30 evidence artefacts, each with what an auditor would look for
+- 30 verification tools (a listing is not a test or an endorsement)
+- A test report format
 
-| Version | Frameworks |
-|---|---|
-| v1 | EU AI Act, NIST AI RMF, ISO/IEC 42001 |
-| Later (candidates) | Singapore, California |
+| Mapped to | Depth |
+| --- | --- |
+| EU AI Act | Article level |
+| NIST AI RMF 1.0 | Subcategory level |
+| ISO/IEC 42001:2023 | Control ID level, from secondary sources |
+| Singapore model AI governance frameworks | Area or dimension level |
+| EU Product Liability Directive 2024/2853 | Where the evidence is relevant |
 
-See [ROADMAP.md](ROADMAP.md) for milestones.
+Every mapping carries a fit rating or note and a check status.
 
-## Follow the build
+## Get it
 
-- **Watch** this repo, choose **Custom**, then tick **Releases**, to hear about new versions only.
-- **Star** it to show support.
-- Use **Discussions** for questions and ideas.
-- If you want to use it in your organisation, open a [commercial use enquiry](../../issues/new/choose) or book a chat via the home page link above.
+- **Workbook and CSV files:** from [Releases](https://github.com/PsiDai/ai-compliance-mapping/releases), once the first release is published
+- **Data:** the YAML files in [`data/`](data/) are the single source of truth
+- **MCP server:** code in [`mcp/`](mcp/), not yet hosted
+
+## Build it yourself
+
+```sh
+pip install -r requirements.txt
+python scripts/validate.py
+python scripts/build.py     # writes the workbook, CSVs and JSON to dist/
+```
+
+## Add this badge
+
+If your work uses Azoth, you are welcome to show it:
+
+```markdown
+[![Azoth AI compliance mapping](https://img.shields.io/badge/Azoth-AI_compliance-c8a84b?labelColor=1a1030&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTg0YiI%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDQiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSAzMEg4NUw1MCA5MFoiLz48L2c%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iOSIgZmlsbD0iI2M4YTg0YiIvPjwvc3ZnPgo%3D)](https://alchemy.consulting/ai-compliance-mapping)
+```
+
+The badge says that you use Azoth. It does not mean certified or compliant, and must not be presented that way. The Azoth name and mark remain with Alchemy Consulting.
+
+## How to cite
+
+> Azoth: AI Compliance Mapping, version 0.2.0, Alchemy Consulting. https://alchemy.consulting/ai-compliance-mapping
 
 ## Important
 
-This is a mapping aid. It supports compliance work and is indicative only. It is **not legal advice** and does not certify conformity with any framework. NIST AI RMF is voluntary; ISO/IEC 42001 is certifiable by an accredited body; the EU AI Act is law with its own timelines. Check requirements with a qualified adviser.
+Azoth is a mapping aid. It is not legal advice, and using it does not make a system compliant. Check the source texts.
 
 ## Contributing
 
-Ideas, corrections and use cases are welcome via Issues and Discussions. Pull requests are closed for now while licensing is settled; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Ideas and corrections are welcome as [issues](https://github.com/PsiDai/ai-compliance-mapping/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-Not yet decided. Until a licence file is added, all rights are reserved. A licence will be chosen before the first versioned release.
+- Data and the workbook built from it: [CC BY 4.0](LICENSE-DATA)
+- Code: [Apache 2.0](LICENSE)
+
+The Azoth name, mark and badge are not covered by either licence.
 
 ## Maintainer
 

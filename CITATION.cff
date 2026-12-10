@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Azoth, please cite it as below."
+title: "Azoth: AI Compliance Mapping"
+type: dataset
+version: 0.2.0
+date-released: 2026-12-10
+authors:
+  - family-names: Viney
+    given-names: David
+    affiliation: Alchemy Consulting
+url: "https://alchemy.consulting/ai-compliance-mapping"
+repository-code: "https://github.com/PsiDai/ai-compliance-mapping"
+license: CC-BY-4.0

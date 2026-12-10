@@ -1,11 +1,12 @@
 # Roadmap
 
-Dates are intentionally not promised yet. Order is the intent.
+Dates are intentionally not promised. Order is the intent.
 
-1. **Structure** - control schema, framework identifiers, evidence fields.
-2. **Draft mapping** - first controls mapped across EU AI Act, NIST AI RMF and ISO/IEC 42001.
-3. **Review** - check the mapping against the source texts; record gaps and judgement calls.
-4. **v1 release** - versioned data, change log, licence decided.
-5. **Later** - additional frameworks (Singapore, California are candidates).
+1. **Structure** (done): control schema, framework identifiers, evidence fields.
+2. **Draft mapping** (done, v0.2): EU AI Act, NIST AI RMF, ISO/IEC 42001, Singapore frameworks, EU Product Liability Directive.
+3. **Review** (now): check mappings against source texts, including ISO/IEC 42001 against a licensed copy; record gaps and judgement calls.
+4. **v1 release**: versioned downloads and change log.
+5. **Hosted MCP server**.
+6. **Later**: further frameworks (California is a candidate).
 
 Progress is also summarised at https://alchemy.consulting/ai-compliance-mapping
