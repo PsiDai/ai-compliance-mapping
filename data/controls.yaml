@@ -1,0 +1,1029 @@
+# One entry per control. IDs are permanent: never renumber or reuse one.
+- id: ACM-M1
+  name: AI system inventory
+  statement: Keep a current register of every AI system built, bought or embedded, with owner, purpose,
+    role and risk class.
+  how_to_verify: Take five AI tools found in expenses, browser or network records and check each is on
+    the register.
+  evidence:
+  - ACM-EV-01
+  mit_domains:
+  - 6
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '49'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - GOVERN 1.6
+    fit: Full
+  iso_42001:
+    refs:
+    - A.4.2
+    - A.4.4
+    - A.4.5
+    fit: Partial
+  singapore:
+  - K1
+  eu_pld: []
+- id: ACM-M2
+  name: Pre-deployment approval and testing
+  statement: Test each system against defined metrics and record a go or no-go decision before use.
+  how_to_verify: Pick a live system. Check the approval pre-dates go-live and the metrics and thresholds
+    pre-date the results.
+  evidence:
+  - ACM-EV-02
+  - ACM-EV-03
+  mit_domains:
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '9'
+    - '43'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.1
+    - MEASURE 2.3
+    - MEASURE 2.5
+    - MANAGE 1.1
+    fit: Full
+  iso_42001:
+    refs:
+    - A.6.2.4
+    - A.6.2.5
+    fit: Full
+  singapore:
+  - G5
+  - G3
+  - K3
+  eu_pld:
+  - '7'
+- id: ACM-M3
+  name: Production monitoring
+  statement: Watch live performance against thresholds, including drift, outcomes by group, narrowing
+    variety of outputs and unusual agent behaviour, and act on breaches.
+  how_to_verify: 'Take the last three threshold breaches and trace each to an action. No breaches ever:
+    test that an alert fires.'
+  evidence:
+  - ACM-EV-04
+  mit_domains:
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '72'
+    - '26'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.4
+    - MEASURE 3.1
+    - MANAGE 4.1
+    fit: Full
+  iso_42001:
+    refs:
+    - A.6.2.6
+    - '9.1'
+    fit: Full
+  singapore:
+  - K3
+  - D3
+  eu_pld:
+  - '11'
+- id: ACM-M4
+  name: Change and update control
+  statement: Assess, test and approve changes, including whether a change is substantial.
+  how_to_verify: Compare the version in production with the change log. Check the last model or prompt
+    change was tested.
+  evidence:
+  - ACM-EV-05
+  - ACM-EV-02
+  mit_domains:
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '43'
+    - '25'
+    - '20'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - GOVERN 1.5
+    - MANAGE 4.2
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.6.2.6
+    - A.6.1.3
+    fit: Partial
+  singapore:
+  - K3
+  eu_pld:
+  - '11'
+  - '17'
+- id: ACM-M5
+  name: Retirement
+  statement: Withdraw systems safely, dealing with data, dependencies and records.
+  how_to_verify: Take one retired system and confirm access is revoked and data handled as recorded.
+  evidence:
+  - ACM-EV-06
+  mit_domains:
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '18'
+    - '20'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - GOVERN 1.7
+    - MANAGE 2.4
+    fit: Full
+  iso_42001:
+    refs:
+    - A.6.1.3
+    fit: Partial
+  singapore:
+  - K3
+  eu_pld:
+  - '11'
+- id: ACM-M6
+  name: Technical documentation
+  statement: Maintain a technical file that shows how the system was designed, built and assessed.
+  how_to_verify: Ask someone outside the build team to answer how the system was tested using only the
+    file.
+  evidence:
+  - ACM-EV-07
+  mit_domains:
+  - 7
+  applies_to: Provider
+  eu_ai_act:
+    refs:
+    - '11'
+    - '18'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MAP 2.1
+    - MEASURE 2.1
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.6.2.3
+    - A.6.2.7
+    fit: Full
+  singapore:
+  - G3
+  eu_pld:
+  - '9'
+  - '10'
+- id: ACM-M7
+  name: Accuracy, resilience and adversarial testing
+  statement: Set and sustain levels of accuracy and resilience, and attack the system as an adversary
+    would (red-teaming, prompt injection, poisoning) before release and on change.
+  how_to_verify: Check the tests ran on the live version, then re-run a sample of past successful attacks.
+  evidence:
+  - ACM-EV-03
+  - ACM-EV-04
+  - ACM-EV-29
+  mit_domains:
+  - 2
+  - 4
+  - 7
+  applies_to: Provider
+  eu_ai_act:
+    refs:
+    - '15'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.5
+    - MEASURE 2.6
+    - MEASURE 2.7
+    fit: Full
+  iso_42001:
+    refs:
+    - A.6.2.4
+    fit: Partial
+  singapore:
+  - G5
+  - G6
+  eu_pld:
+  - '7'
+  - '11'
+- id: ACM-M8
+  name: Conformity, declaration and registration
+  statement: Complete conformity assessment, declaration, marking and any registration or filing the law
+    requires before market.
+  how_to_verify: Look up the registration or filing and match system name and version to what is live.
+  evidence:
+  - ACM-EV-08
+  mit_domains:
+  - 7
+  applies_to: Provider
+  eu_ai_act:
+    refs:
+    - '43'
+    - '44'
+    - '47'
+    - '48'
+    - '49'
+    - '71'
+    fit: Full
+  nist_ai_rmf:
+    refs: []
+    fit: None
+  iso_42001:
+    refs: []
+    fit: None
+  singapore: []
+  eu_pld: []
+- id: ACM-M9
+  name: Output verification
+  statement: Verify AI-assisted content before it goes out in the organisation's name or is relied on
+    for a decision, including facts, figures, quotations and citations.
+  how_to_verify: Sample published or relied-on documents. Re-check claims and citations against primary
+    sources.
+  evidence:
+  - ACM-EV-28
+  mit_domains:
+  - 3
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '15'
+    - '50'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.5
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.9.2
+    - A.9.4
+    fit: Partial
+  singapore:
+  - G3
+  eu_pld: []
+- id: ACM-M10
+  name: Input and output guardrails
+  statement: Screen inputs and outputs while the system runs, block what breaches defined rules, and measure
+    how often the screen misses or wrongly blocks.
+  how_to_verify: Send an agreed set of prohibited and legitimate inputs. Compare block and wrongful-block
+    rates with the record.
+  evidence:
+  - ACM-EV-30
+  - ACM-EV-04
+  mit_domains:
+  - 1
+  - 3
+  - 4
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '9'
+    - '15'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.6
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.6.2.6
+    - A.9.2
+    fit: Partial
+  singapore:
+  - D3
+  - G6
+  eu_pld: []
+- id: ACM-M11
+  name: Action limits and stop
+  statement: Limit what the system can change on its own, require human approval for high-impact actions,
+    and be able to stop it and roll back.
+  how_to_verify: List the permissions the system actually holds. Attempt a barred action in test. Time
+    a stop drill.
+  evidence:
+  - ACM-EV-30
+  - ACM-EV-19
+  mit_domains:
+  - 4
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '14'
+    - '15'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - MANAGE 2.4
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.9.2
+    - A.9.4
+    fit: Partial
+  singapore:
+  - D1
+  - D3
+  eu_pld: []
+- id: ACM-A1
+  name: Explainability that has been tested
+  statement: Name how outputs are explained for each use and the limits of that method. Test that explanations
+    reflect what drove the output, and be able to replay and vary a single decision. A model's own account
+    of its reasoning is not proof.
+  how_to_verify: Change an input that should matter and one that should not. Check output and explanation
+    move accordingly.
+  evidence:
+  - ACM-EV-07
+  - ACM-EV-03
+  mit_domains:
+  - 7
+  applies_to: Provider
+  eu_ai_act:
+    refs:
+    - '13'
+    - '14'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.9
+    - MAP 2.2
+    fit: Full
+  iso_42001:
+    refs:
+    - A.6.2.2
+    - A.6.2.7
+    fit: Partial
+  singapore:
+  - K3
+  eu_pld: []
+- id: ACM-A2
+  name: Explanation and instructions for use
+  statement: Give deployers clear instructions and affected people a plain-language explanation of decisions.
+  how_to_verify: Give the notice to a typical user or affected person and ask them to say what it means
+    and how to challenge.
+  evidence:
+  - ACM-EV-09
+  - ACM-EV-10
+  mit_domains:
+  - 5
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '13'
+    - '26'
+    - '86'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.8
+    - MEASURE 2.9
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.8.2
+    - A.8.5
+    fit: Partial
+  singapore:
+  - K4
+  eu_pld:
+  - '7'
+- id: ACM-A3
+  name: Disclosure and content provenance
+  statement: Tell people when they are dealing with AI or seeing synthetic content, and mark generated
+    content so its origin can be checked.
+  how_to_verify: Walk the user journey. Check the notice appears and generated files carry a readable
+    marker.
+  evidence:
+  - ACM-EV-10
+  mit_domains:
+  - 3
+  - 5
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '50'
+    - '26'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.8
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.8.2
+    - A.8.5
+    fit: Partial
+  singapore:
+  - G7
+  - K4
+  eu_pld: []
+- id: ACM-A4
+  name: Auditability, logging and decision records
+  statement: Log events and decisions so that outcomes can be traced and shown to a regulator.
+  how_to_verify: Pick a past decision and reconstruct input, version, output and who acted.
+  evidence:
+  - ACM-EV-11
+  mit_domains:
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '12'
+    - '19'
+    - '21'
+    - '26'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.8
+    - MANAGE 4.3
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.6.2.8
+    fit: Full
+  singapore:
+  - K3
+  eu_pld:
+  - '9'
+  - '10'
+- id: ACM-S1
+  name: AI visible in bought software
+  statement: Find AI features inside purchased products and services and add them to the register.
+  how_to_verify: Take the top ten software suppliers and check their release notes for AI features against
+    the register.
+  evidence:
+  - ACM-EV-01
+  - ACM-EV-12
+  mit_domains:
+  - 7
+  applies_to: Deployer
+  eu_ai_act:
+    refs: []
+    fit: None
+  nist_ai_rmf:
+    refs:
+    - GOVERN 1.6
+    - MAP 4.1
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.10.3
+    fit: Partial
+  singapore: []
+  eu_pld: []
+- id: ACM-S2
+  name: Supplier due diligence
+  statement: Assess suppliers, models and data sources before adoption.
+  how_to_verify: Check the file for the newest supplier was complete before first use.
+  evidence:
+  - ACM-EV-12
+  mit_domains:
+  - 2
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '25'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - GOVERN 6.1
+    - MAP 4.1
+    - MAP 4.2
+    fit: Full
+  iso_42001:
+    refs:
+    - A.10.3
+    fit: Full
+  singapore:
+  - G1
+  eu_pld: []
+- id: ACM-S3
+  name: Contract assurances
+  statement: Put information, access, safety, compliance and liability terms into supplier contracts.
+  how_to_verify: Read two contracts against the clause schedule.
+  evidence:
+  - ACM-EV-13
+  mit_domains:
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '25'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - GOVERN 6.1
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.10.2
+    - A.10.3
+    fit: Partial
+  singapore:
+  - G1
+  eu_pld: []
+- id: ACM-S4
+  name: Ongoing supplier monitoring and contingency
+  statement: Monitor suppliers and keep a tested fallback for failure or withdrawal.
+  how_to_verify: Ask for evidence that the fallback has been exercised.
+  evidence:
+  - ACM-EV-14
+  mit_domains:
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs: []
+    fit: None
+  nist_ai_rmf:
+    refs:
+    - GOVERN 6.2
+    - MANAGE 3.1
+    - MANAGE 3.2
+    fit: Full
+  iso_42001:
+    refs:
+    - A.10.3
+    fit: Partial
+  singapore: []
+  eu_pld: []
+- id: ACM-T1
+  name: Data quality
+  statement: Ensure data is relevant, representative and as error-free as the use requires, and control
+    recycled synthetic data that narrows what the model knows.
+  how_to_verify: Compare the data with the population the system is used on. Check the share and origin
+    of synthetic data.
+  evidence:
+  - ACM-EV-15
+  mit_domains:
+  - 1
+  - 7
+  applies_to: Provider
+  eu_ai_act:
+    refs:
+    - '10'
+    - '26'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MAP 2.3
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.7.2
+    - A.7.4
+    fit: Full
+  singapore:
+  - G2
+  - K3
+  eu_pld: []
+- id: ACM-T2
+  name: Training data documentation
+  statement: Record data sources, collection, preparation, assumptions and gaps.
+  how_to_verify: Check the data sheet matches the datasets actually used for the live version.
+  evidence:
+  - ACM-EV-15
+  - ACM-EV-07
+  mit_domains:
+  - 7
+  applies_to: Provider
+  eu_ai_act:
+    refs:
+    - '10'
+    - '11'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MAP 2.3
+    - MEASURE 2.1
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.7.2
+    - A.7.3
+    - A.7.6
+    fit: Full
+  singapore:
+  - G2
+  - K3
+  eu_pld: []
+- id: ACM-T3
+  name: Fairness testing and correction
+  statement: Set groups, fairness measures and thresholds before testing. Test those rejected as well
+    as those selected, including subgroup combinations, paired counterfactuals and proxy variables. Correct
+    and record.
+  how_to_verify: Check thresholds pre-date results, then re-run paired cases differing only in a protected
+    attribute or proxy.
+  evidence:
+  - ACM-EV-16
+  mit_domains:
+  - 1
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '10'
+    - 4a
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.11
+    fit: Full
+  iso_42001:
+    refs:
+    - A.5.4
+    - A.7.4
+    fit: Partial
+  singapore:
+  - G2
+  - K3
+  eu_pld: []
+- id: ACM-T4
+  name: Data lineage
+  statement: Trace data from origin through transformation to use.
+  how_to_verify: Trace one record from source to model input.
+  evidence:
+  - ACM-EV-15
+  mit_domains:
+  - 2
+  - 7
+  applies_to: Provider
+  eu_ai_act:
+    refs:
+    - '10'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - MAP 4.1
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.7.5
+    fit: Full
+  singapore:
+  - G2
+  - K3
+  eu_pld: []
+- id: ACM-T5
+  name: Data protection alignment
+  statement: Align AI data use with GDPR, including lawful basis and impact assessment.
+  how_to_verify: Check the impact assessment covers this use and data, and its actions are closed.
+  evidence:
+  - ACM-EV-17
+  mit_domains:
+  - 2
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '10'
+    - 4a
+    - '26'
+    - '27'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - MEASURE 2.10
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.5.2
+    - A.7.3
+    fit: Partial
+  singapore:
+  - G2
+  eu_pld: []
+- id: ACM-E1
+  name: AI literacy
+  statement: Take measures to build the AI literacy of staff and others operating AI for you.
+  how_to_verify: Ask three users what the system gets wrong and when they should not rely on it.
+  evidence:
+  - ACM-EV-18
+  mit_domains:
+  - 5
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '4'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - GOVERN 2.2
+    fit: Full
+  iso_42001:
+    refs:
+    - '7.2'
+    - '7.3'
+    - A.4.6
+    fit: Full
+  singapore:
+  - D4
+  eu_pld: []
+- id: ACM-E2
+  name: Human oversight design
+  statement: Design and staff oversight so people can understand, override and stop the system, and regularly
+    review a sample of what it excluded, not only what it put forward.
+  how_to_verify: Check the review log for excluded cases and for overrides. No overrides ever is a question
+    to ask.
+  evidence:
+  - ACM-EV-19
+  mit_domains:
+  - 5
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '14'
+    - '26'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - GOVERN 3.2
+    - MAP 3.4
+    - MAP 3.5
+    fit: Full
+  iso_42001:
+    refs:
+    - A.9.2
+    fit: Partial
+  singapore:
+  - K2
+  - D2
+  eu_pld: []
+- id: ACM-E3
+  name: Escalation and challenge
+  statement: Give users and affected people routes to report problems, complain and appeal.
+  how_to_verify: Raise a test complaint and time the response.
+  evidence:
+  - ACM-EV-20
+  mit_domains:
+  - 5
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '26'
+    - '85'
+    - '86'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - MEASURE 3.3
+    - MANAGE 4.1
+    fit: Full
+  iso_42001:
+    refs:
+    - A.3.3
+    - A.8.3
+    fit: Full
+  singapore:
+  - K4
+  eu_pld: []
+- id: ACM-E4
+  name: Leadership accountability
+  statement: Name accountable executives and clear roles for AI risk.
+  how_to_verify: Ask the named executive what AI risk decision they last took.
+  evidence:
+  - ACM-EV-21
+  mit_domains:
+  - 6
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '16'
+    - '17'
+    - '26'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - GOVERN 2.1
+    - GOVERN 2.3
+    fit: Full
+  iso_42001:
+    refs:
+    - '5.3'
+    - A.3.2
+    fit: Full
+  singapore:
+  - K1
+  - G1
+  - D2
+  eu_pld: []
+- id: ACM-R1
+  name: Risk classification, prohibited uses and role
+  statement: Screen each use for prohibitions, risk tier and whether you are provider, deployer or both.
+  how_to_verify: Reclassify two systems independently and compare.
+  evidence:
+  - ACM-EV-22
+  mit_domains:
+  - 4
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '5'
+    - '6'
+    - '25'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MAP 1.1
+    - MAP 1.5
+    - MAP 1.6
+    fit: Partial
+  iso_42001:
+    refs:
+    - 6.1.2
+    - A.9.4
+    fit: Partial
+  singapore:
+  - D1
+  eu_pld: []
+- id: ACM-R2
+  name: Impact assessments
+  statement: Assess effects on people, rights, groups and society before use.
+  how_to_verify: Check affected groups were identified and a mitigation was actually implemented.
+  evidence:
+  - ACM-EV-23
+  mit_domains:
+  - 1
+  - 6
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '9'
+    - '27'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MAP 5.1
+    - MAP 3.2
+    fit: Full
+  iso_42001:
+    refs:
+    - 6.1.4
+    - '8.4'
+    - A.5.2
+    - A.5.3
+    - A.5.4
+    - A.5.5
+    fit: Full
+  singapore:
+  - K2
+  - D1
+  eu_pld: []
+- id: ACM-R3
+  name: Incident response and reporting
+  statement: Detect, contain, correct and report serious incidents to regulators and those affected.
+  how_to_verify: Run a tabletop on one scenario against the reporting deadlines.
+  evidence:
+  - ACM-EV-24
+  mit_domains:
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '73'
+    - '20'
+    - '26'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - MANAGE 2.3
+    - MANAGE 4.3
+    - GOVERN 4.3
+    fit: Partial
+  iso_42001:
+    refs:
+    - A.8.4
+    - '10.2'
+    fit: Partial
+  singapore:
+  - G4
+  eu_pld: []
+- id: ACM-R4
+  name: Risk review cycles
+  statement: Re-score risks on a set cycle and on triggers, using monitoring results and incidents reported
+    by others.
+  how_to_verify: Check the register changed after the last incident or monitoring breach.
+  evidence:
+  - ACM-EV-25
+  mit_domains:
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '9'
+    - '72'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - GOVERN 1.5
+    - MEASURE 1.2
+    - MEASURE 3.1
+    fit: Full
+  iso_42001:
+    refs:
+    - 6.1.2
+    - '8.2'
+    - '9.3'
+    fit: Full
+  singapore:
+  - K1
+  eu_pld: []
+- id: ACM-R5
+  name: Link to enterprise risk, audit and board
+  statement: Feed AI risk into enterprise risk, internal audit and board reporting.
+  how_to_verify: Find AI risk in the audit plan and last board pack.
+  evidence:
+  - ACM-EV-21
+  - ACM-EV-25
+  mit_domains:
+  - 6
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '17'
+    fit: Partial
+  nist_ai_rmf:
+    refs:
+    - GOVERN 1.3
+    - GOVERN 2.3
+    - MEASURE 1.3
+    fit: Partial
+  iso_42001:
+    refs:
+    - '9.2'
+    - '9.3'
+    fit: Full
+  singapore:
+  - K1
+  eu_pld: []
+- id: ACM-R6
+  name: AI policy and quality management
+  statement: Run a documented AI policy and quality management system covering these controls.
+  how_to_verify: Check the policy version, approval date and that staff can find it.
+  evidence:
+  - ACM-EV-26
+  mit_domains:
+  - 6
+  - 7
+  applies_to: Both
+  eu_ai_act:
+    refs:
+    - '17'
+    - '63'
+    fit: Full
+  nist_ai_rmf:
+    refs:
+    - GOVERN 1.2
+    - GOVERN 1.4
+    fit: Partial
+  iso_42001:
+    refs:
+    - '5.2'
+    - A.2.2
+    - A.2.3
+    - A.2.4
+    fit: Full
+  singapore:
+  - K1
+  eu_pld: []
+- id: ACM-R7
+  name: Product liability readiness
+  statement: Keep the safety evidence needed to answer a defect claim and be ready to disclose it.
+  how_to_verify: 'Mock a disclosure order: produce the safety evidence for a released version within a
+    set time.'
+  evidence:
+  - ACM-EV-27
+  - ACM-EV-07
+  - ACM-EV-11
+  mit_domains:
+  - 7
+  applies_to: Provider
+  eu_ai_act:
+    refs: []
+    fit: None
+  nist_ai_rmf:
+    refs: []
+    fit: None
+  iso_42001:
+    refs: []
+    fit: None
+  singapore:
+  - G1
+  eu_pld:
+  - '7'
+  - '9'
+  - '10'
+  - '11'
+  - '17'

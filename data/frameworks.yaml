@@ -1,0 +1,109 @@
+# Reference titles used by the mappings.
+domains:
+  M: Model Lifecycle
+  A: Algorithm Explainability
+  S: Supply Chain
+  T: Trusted Data
+  E: Engaged Humans
+  R: Risk Management
+mit_risk_domains:
+  1: Discrimination & toxicity
+  2: Privacy & security
+  3: Misinformation
+  4: Malicious actors & misuse
+  5: Human-computer interaction
+  6: Socioeconomic & environmental
+  7: AI system safety, failures & limitations
+eu_ai_act_titles:
+  '4': AI literacy
+  4a: Special category data for bias detection (added by Reg. 2026/1744)
+  '5': Prohibited AI practices
+  '6': Classification of high-risk systems
+  '9': Risk management system
+  '10': Data and data governance
+  '11': Technical documentation
+  '12': Record-keeping
+  '13': Transparency and information to deployers
+  '14': Human oversight
+  '15': Accuracy, robustness and cybersecurity
+  '16': Obligations of providers
+  '17': Quality management system
+  '18': Documentation keeping
+  '19': Automatically generated logs
+  '20': Corrective actions and duty of information
+  '21': Cooperation with competent authorities
+  '25': Responsibilities along the AI value chain
+  '26': Obligations of deployers
+  '27': Fundamental rights impact assessment
+  '43': Conformity assessment
+  '44': Certificates
+  '47': EU declaration of conformity
+  '48': CE marking
+  '49': Registration
+  '50': Transparency obligations for certain AI systems
+  '63': Derogations for specific operators
+  '71': EU database for high-risk systems
+  '72': Post-market monitoring
+  '73': Reporting of serious incidents
+  '85': Right to lodge a complaint
+  '86': Right to explanation of individual decision-making
+eu_ai_act_amended:
+- '17'
+- '4'
+- '43'
+- '49'
+- 4a
+- '5'
+- '6'
+singapore:
+  K1:
+    framework: MGF 2020
+    area: Internal governance structures and measures
+  K2:
+    framework: MGF 2020
+    area: Level of human involvement
+  K3:
+    framework: MGF 2020
+    area: Operations management
+  K4:
+    framework: MGF 2020
+    area: Stakeholder interaction and communication
+  G1:
+    framework: GenAI 2024
+    area: Accountability
+  G2:
+    framework: GenAI 2024
+    area: Data
+  G3:
+    framework: GenAI 2024
+    area: Trusted development and deployment
+  G4:
+    framework: GenAI 2024
+    area: Incident reporting
+  G5:
+    framework: GenAI 2024
+    area: Testing and assurance
+  G6:
+    framework: GenAI 2024
+    area: Security
+  G7:
+    framework: GenAI 2024
+    area: Content provenance
+  D1:
+    framework: Agentic 2026
+    area: Assess and bound risks upfront
+  D2:
+    framework: Agentic 2026
+    area: Make humans meaningfully accountable
+  D3:
+    framework: Agentic 2026
+    area: Implement technical controls and processes
+  D4:
+    framework: Agentic 2026
+    area: Enable end-user responsibility
+eu_pld_titles:
+  '7': Defectiveness
+  '9': Disclosure of evidence
+  '10': Burden of proof and presumptions
+  '11': Exemptions
+  '17': Expiry period

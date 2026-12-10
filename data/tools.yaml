@@ -1,0 +1,342 @@
+# Verification tools. A listing is not a test or endorsement.
+- tool: Vectara HHEM-2.1-Open
+  maker: Vectara
+  helps_verify: Output truth
+  type_and_licence: Open weights, Apache 2.0
+  what_it_does: Scores whether an answer is supported by its source text
+  controls:
+  - ACM-M9
+  - ACM-M2
+  when_used: Offline or runtime
+  check_status: Seen in search results 10 Dec 2026
+  link: https://huggingface.co/vectara/hallucination_evaluation_model
+  azoth_listing: Listed
+- tool: Patronus Lynx
+  maker: Patronus AI
+  helps_verify: Output truth
+  type_and_licence: Open weights, non-commercial licence
+  what_it_does: Hallucination detection against reference text
+  controls:
+  - ACM-M9
+  when_used: Offline or runtime
+  check_status: Seen in search results 10 Dec 2026; check licence for business use
+  link: ''
+  azoth_listing: Listed
+- tool: DeepEval
+  maker: Confident AI
+  helps_verify: Output truth
+  type_and_licence: Open source, Apache 2.0
+  what_it_does: Automated tests for model outputs in the build pipeline
+  controls:
+  - ACM-M9
+  - ACM-M2
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: https://github.com/confident-ai/deepeval
+  azoth_listing: Listed
+- tool: Ragas
+  maker: Ragas
+  helps_verify: Output truth
+  type_and_licence: Open source
+  what_it_does: Faithfulness testing for retrieval-based systems
+  controls:
+  - ACM-M9
+  - ACM-M2
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: GPTZero Hallucination Check
+  maker: GPTZero
+  helps_verify: 'Output truth: citations'
+  type_and_licence: Commercial
+  what_it_does: Flags citations that cannot be found or do not match
+  controls:
+  - ACM-M9
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026 and Catalyst Ed07/26; GPTZero has announced it is joining
+    Superhuman
+  link: https://gptzero.me/hallucination-detector
+  azoth_listing: Listed
+- tool: SwanRef
+  maker: SwanRef
+  helps_verify: 'Output truth: citations'
+  type_and_licence: Free at Ed07/26
+  what_it_does: Checks references against scholarly indexes
+  controls:
+  - ACM-M9
+  when_used: Offline
+  check_status: From Catalyst Ed07/26
+  link: https://www.swanref.org/
+  azoth_listing: Listed
+- tool: Web-grounded assistants (Perplexity, Gemini)
+  maker: Perplexity, Google
+  helps_verify: 'Output truth: current claims'
+  type_and_licence: Commercial
+  what_it_does: Cross-check of current claims against live sources; an aid to a human check, not proof
+  controls:
+  - ACM-M9
+  when_used: Offline
+  check_status: From Catalyst Ed07/26
+  link: ''
+  azoth_listing: Listed
+- tool: Fairlearn
+  maker: Fairlearn project
+  helps_verify: Fairness
+  type_and_licence: Open source, MIT
+  what_it_does: Group fairness metrics for tabular models
+  controls:
+  - ACM-T3
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: AI Fairness 360
+  maker: IBM origin
+  helps_verify: Fairness
+  type_and_licence: Open source
+  what_it_does: Broad fairness metrics and mitigation methods
+  controls:
+  - ACM-T3
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: Aequitas
+  maker: University of Chicago origin
+  helps_verify: Fairness
+  type_and_licence: Open source, MIT
+  what_it_does: Bias audit of binary decisions
+  controls:
+  - ACM-T3
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: https://github.com/dssg/aequitas
+  azoth_listing: Listed
+- tool: LangFair
+  maker: LangFair project
+  helps_verify: 'Fairness: generative AI'
+  type_and_licence: Open source
+  what_it_does: Use-case level fairness measurement for LLMs
+  controls:
+  - ACM-T3
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: LangTest
+  maker: LangTest project
+  helps_verify: Fairness and behaviour
+  type_and_licence: Open source, Apache 2.0
+  what_it_does: Behavioural testing of language models
+  controls:
+  - ACM-T3
+  - ACM-M2
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: garak
+  maker: NVIDIA
+  helps_verify: Security
+  type_and_licence: Open source, Apache 2.0
+  what_it_does: Scans language models for known vulnerabilities
+  controls:
+  - ACM-M7
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: https://github.com/NVIDIA/garak
+  azoth_listing: Listed
+- tool: PyRIT
+  maker: Microsoft
+  helps_verify: Security
+  type_and_licence: Open source, MIT
+  what_it_does: Multi-turn adversarial testing
+  controls:
+  - ACM-M7
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: promptfoo
+  maker: OpenAI (acquired 2026)
+  helps_verify: Security
+  type_and_licence: Open source, MIT, paid tiers
+  what_it_does: Red-team tests in the build pipeline
+  controls:
+  - ACM-M7
+  - ACM-M2
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: https://github.com/promptfoo/promptfoo
+  azoth_listing: Listed
+- tool: Giskard
+  maker: Giskard
+  helps_verify: Security and testing
+  type_and_licence: Open source and commercial
+  what_it_does: Testing of LLM applications and agents
+  controls:
+  - ACM-M7
+  - ACM-M2
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: DeepTeam
+  maker: Confident AI
+  helps_verify: Security
+  type_and_licence: Open source
+  what_it_does: Red-team tests mapped to OWASP risks
+  controls:
+  - ACM-M7
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: NeMo Guardrails
+  maker: NVIDIA
+  helps_verify: Guardrails
+  type_and_licence: Open source, Apache 2.0
+  what_it_does: Programmable input, retrieval, tool and output rails
+  controls:
+  - ACM-M10
+  when_used: Runtime
+  check_status: Seen in search results 10 Dec 2026 and Catalyst Ed06/26
+  link: https://github.com/NVIDIA/NeMo-Guardrails
+  azoth_listing: Listed
+- tool: Guardrails AI
+  maker: Guardrails AI
+  helps_verify: Guardrails
+  type_and_licence: Open source, Apache 2.0
+  what_it_does: Validators on model inputs and outputs
+  controls:
+  - ACM-M10
+  when_used: Runtime
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: Llama Guard
+  maker: Meta
+  helps_verify: Guardrails
+  type_and_licence: Open model
+  what_it_does: Classifies unsafe inputs and outputs
+  controls:
+  - ACM-M10
+  when_used: Runtime
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: LLM Guard
+  maker: Protect AI
+  helps_verify: Guardrails
+  type_and_licence: Open source, MIT
+  what_it_does: Scans prompts and responses for injection, personal data and secrets
+  controls:
+  - ACM-M10
+  when_used: Runtime
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: Amazon Bedrock Guardrails
+  maker: AWS
+  helps_verify: Guardrails
+  type_and_licence: Commercial cloud service
+  what_it_does: Content and policy filtering
+  controls:
+  - ACM-M10
+  when_used: Runtime
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: Azure AI Content Safety
+  maker: Microsoft
+  helps_verify: Guardrails
+  type_and_licence: Commercial cloud service
+  what_it_does: Content and prompt-attack filtering
+  controls:
+  - ACM-M10
+  when_used: Runtime
+  check_status: Seen in search results 10 Dec 2026
+  link: ''
+  azoth_listing: Listed
+- tool: Agent Governance Toolkit
+  maker: Microsoft
+  helps_verify: Action limits and stop
+  type_and_licence: Open source, MIT
+  what_it_does: Checks each agent action against policy; kill switch
+  controls:
+  - ACM-M11
+  - ACM-A4
+  when_used: Runtime
+  check_status: Seen in search results 10 Dec 2026
+  link: https://opensource.microsoft.com/blog/2026/04/02/introducing-the-agent-governance-toolkit/
+  azoth_listing: Listed
+- tool: SHAP
+  maker: Open source project
+  helps_verify: Explainability
+  type_and_licence: Open source
+  what_it_does: Feature attribution for predictive models
+  controls:
+  - ACM-A1
+  when_used: Offline
+  check_status: Not re-checked for this draft
+  link: ''
+  azoth_listing: Listed
+- tool: Captum
+  maker: PyTorch project
+  helps_verify: Explainability
+  type_and_licence: Open source
+  what_it_does: Attribution methods for neural networks
+  controls:
+  - ACM-A1
+  when_used: Offline
+  check_status: Not re-checked for this draft
+  link: ''
+  azoth_listing: Listed
+- tool: InterpretML
+  maker: Open source project, Microsoft origin
+  helps_verify: Explainability
+  type_and_licence: Open source
+  what_it_does: Interpretable models and explanations
+  controls:
+  - ACM-A1
+  when_used: Offline
+  check_status: Not re-checked for this draft
+  link: ''
+  azoth_listing: Listed
+- tool: C2PA Content Credentials
+  maker: C2PA coalition
+  helps_verify: Provenance
+  type_and_licence: Open standard
+  what_it_does: Signed record of how content was made and edited
+  controls:
+  - ACM-A3
+  when_used: Runtime
+  check_status: From Catalyst Ed06/26
+  link: https://c2pa.org/
+  azoth_listing: Listed
+- tool: AI Verify
+  maker: AI Verify Foundation and IMDA, Singapore
+  helps_verify: Multi-purpose testing
+  type_and_licence: Open framework and toolkit
+  what_it_does: Structured testing and reporting; check coverage for generative systems
+  controls:
+  - ACM-M2
+  - ACM-T3
+  - ACM-A1
+  when_used: Offline
+  check_status: Seen in search results 10 Dec 2026 and Catalyst Ed06/26
+  link: https://aiverifyfoundation.sg/what-is-ai-verify/
+  azoth_listing: Listed
+- tool: AI Incident Database
+  maker: Responsible AI Collaborative
+  helps_verify: Learning from incidents
+  type_and_licence: Public database
+  what_it_does: Incidents reported by others, for risk review
+  controls:
+  - ACM-R4
+  - ACM-R3
+  when_used: Reference
+  check_status: From Catalyst Ed06/26
+  link: https://incidentdatabase.ai/
+  azoth_listing: Listed

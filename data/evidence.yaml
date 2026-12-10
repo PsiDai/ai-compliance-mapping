@@ -1,0 +1,93 @@
+# Evidence artefacts. IDs are permanent.
+- id: ACM-EV-01
+  artefact: Register of AI systems
+  auditor_looks_for: 'One row per system: owner, purpose, role, risk class, status'
+- id: ACM-EV-02
+  artefact: Approval record
+  auditor_looks_for: Signed go or no-go with conditions and date
+- id: ACM-EV-03
+  artefact: Test and evaluation report
+  auditor_looks_for: Metrics, thresholds, test data, results, limits
+- id: ACM-EV-04
+  artefact: Monitoring plan and logs of breaches
+  auditor_looks_for: Thresholds, alerts and actions taken
+- id: ACM-EV-05
+  artefact: Change log with impact assessments
+  auditor_looks_for: What changed, who approved, substantial or not
+- id: ACM-EV-06
+  artefact: Decommissioning record
+  auditor_looks_for: Data disposal, users told, records retained
+- id: ACM-EV-07
+  artefact: Technical file
+  auditor_looks_for: Design, data, testing and risk content, version controlled
+- id: ACM-EV-08
+  artefact: Conformity and registration pack
+  auditor_looks_for: Assessment, declaration, marking, registration or filing number
+- id: ACM-EV-09
+  artefact: Instructions for use
+  auditor_looks_for: Purpose, performance, limitations, oversight measures
+- id: ACM-EV-10
+  artefact: User and affected-person notices
+  auditor_looks_for: Wording, placement and dates in force
+- id: ACM-EV-11
+  artefact: Event and decision logs
+  auditor_looks_for: Retention period, integrity, ability to reconstruct a decision
+- id: ACM-EV-12
+  artefact: Supplier due diligence file
+  auditor_looks_for: Assessment, AI features declared, residual risks
+- id: ACM-EV-13
+  artefact: Contract clause schedule
+  auditor_looks_for: Information, audit, incident and liability terms per supplier
+- id: ACM-EV-14
+  artefact: Supplier review and fallback plan
+  auditor_looks_for: Review minutes and a tested contingency
+- id: ACM-EV-15
+  artefact: Data sheet and lineage record
+  auditor_looks_for: Sources, preparation, quality checks, gaps
+- id: ACM-EV-16
+  artefact: Fairness test report
+  auditor_looks_for: Groups, measures and thresholds set beforehand; results for selected and rejected;
+    actions
+- id: ACM-EV-17
+  artefact: Data protection impact assessment
+  auditor_looks_for: Lawful basis, necessity, safeguards
+- id: ACM-EV-18
+  artefact: Training and literacy records
+  auditor_looks_for: Audience, content, attendance, refresh dates
+- id: ACM-EV-19
+  artefact: Oversight procedure, assignments and review log
+  auditor_looks_for: Named overseers, competence, override tests, samples of excluded cases reviewed
+- id: ACM-EV-20
+  artefact: Complaints and escalation log
+  auditor_looks_for: Route, response times, outcomes
+- id: ACM-EV-21
+  artefact: Accountability matrix and committee minutes
+  auditor_looks_for: Named owners and decisions actually taken
+- id: ACM-EV-22
+  artefact: Classification record
+  auditor_looks_for: Prohibition screen, tier, role and reasoning
+- id: ACM-EV-23
+  artefact: Impact assessment
+  auditor_looks_for: Affected groups, harms, likelihood, mitigations
+- id: ACM-EV-24
+  artefact: Incident register and regulator reports
+  auditor_looks_for: Timeline, root cause, notifications, fixes
+- id: ACM-EV-25
+  artefact: Risk register with review history
+  auditor_looks_for: Scores, triggers, dates, changes
+- id: ACM-EV-26
+  artefact: AI policy and management system manual
+  auditor_looks_for: Approved, current, mapped to these controls
+- id: ACM-EV-27
+  artefact: Product liability evidence file
+  auditor_looks_for: Safety rationale, versions released, updates issued, retention and disclosure plan
+- id: ACM-EV-28
+  artefact: Output verification record
+  auditor_looks_for: What was checked, how, by whom, what was corrected
+- id: ACM-EV-29
+  artefact: Security and red-team report
+  auditor_looks_for: Attacks tried, success rates, fixes, retest
+- id: ACM-EV-30
+  artefact: Guardrail, permission and stop test record
+  auditor_looks_for: Block and miss rates, wrongful blocks, permissions held, time taken to stop in a
+    drill

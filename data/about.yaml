@@ -1,0 +1,49 @@
+# Version, report format and sources. Change version and date for each release.
+version: 0.2.0
+date: '2026-12-10'
+status: Draft for comment
+report_format:
+- field: System and version tested
+  content: The exact build, model and prompt set that is live
+- field: Test type
+  content: Fairness, output truth, security, explainability, guardrail or stop
+- field: Produced by
+  content: Your own team, the supplier, or an independent tester
+- field: Data and cases used
+  content: Where they came from and how they resemble your users and your use
+- field: Thresholds
+  content: Set and dated before the test was run
+- field: Results
+  content: Pass and fail against each threshold, with failures shown
+- field: Actions and retest
+  content: What was changed, who accepted any remaining risk
+- field: Date and next due
+  content: Including the triggers for an early retest
+- field: Rule for supplier reports
+  content: A supplier report covers its model on its test data. Where you add prompts, documents or a
+    different population, run a targeted check of your own.
+sources_and_checks:
+- item: Principle
+  detail: Every control applies to everyone. Depth of testing is proportionate to the use. Tools do not
+    count as controls.
+- item: Tools tab
+  detail: A listing is not a test or endorsement of the tool. Check licence and current status before
+    use.
+- item: EU AI Act
+  detail: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+- item: Digital Omnibus
+  detail: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32026R1744
+- item: NIST AI RMF
+  detail: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+- item: ISO/IEC 42001
+  detail: 'Reference IDs only. Annex A numbering: https://enactia.com/iso-42001-annex-a-controls/  Clause
+    numbers and all fits to be checked against a licensed copy.'
+- item: Singapore
+  detail: https://nhimg.org/singapore-ai-governance-framework-guide  and https://asktraining.com.sg/blog/ai-governance-in-singapore-the-frameworks-rules-and-skills-every-professional-should-know/  Voluntary
+    guidance, mapped at area level.
+- item: Product Liability Directive
+  detail: https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng  Article summaries from https://cms.law/en/int/publication/the-new-eu-product-liability-directive-eu-2024-2853
+- item: MIT AI Risk Repository
+  detail: https://airisk.mit.edu/  (domain level; draft judgement)
+- item: Fit ratings
+  detail: Draft judgement, unreviewed. Rated per control and framework, not per reference.
