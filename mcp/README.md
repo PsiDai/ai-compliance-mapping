@@ -1,5 +1,7 @@
 # Azoth MCP server
 
+Hosted at `https://mcp.alchemy.consulting/mcp` (streamable HTTP, no sign-in). Add that address to any client that supports remote MCP servers.
+
 Read-only, stateless, no database. It bundles `dist/azoth.json`, so build the data first.
 
 ```sh
