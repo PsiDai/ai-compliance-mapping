@@ -1,0 +1,130 @@
+// Azoth MCP server: read-only, stateless, streamable HTTP. Data is bundled at build time.
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { z } from "zod";
+import data from "../../dist/azoth.json";
+
+const { controls, evidence, frameworks, tools, about } = data;
+const NOTE = "Draft mapping aid, not legal advice. CC BY 4.0, Alchemy Consulting.";
+const FW = ["eu_ai_act", "nist_ai_rmf", "iso_42001", "singapore", "eu_pld"];
+
+const reply = (body) => ({
+  content: [{ type: "text", text: JSON.stringify({ dataset_version: about.version, note: NOTE, ...body }, null, 1) }],
+});
+const fail = (message) => ({ content: [{ type: "text", text: message }], isError: true });
+const norm = (s) => s.toLowerCase().replace(/^(article|art\.?)\s*/, "").replace(/\s+/g, " ").trim();
+const domainOf = (c) => frameworks.domains[c.id[4]];
+const summary = (c) => ({ id: c.id, domain: domainOf(c), name: c.name, statement: c.statement });
+// "13" matches 13 only; "GOVERN 1" matches GOVERN 1.x; "A.6" matches A.6.x
+const refMatches = (have, want) => norm(have) === want || norm(have).startsWith(want + ".");
+const refsOf = (c, framework) => (Array.isArray(c[framework]) ? c[framework] : c[framework].refs);
+
+function buildServer() {
+  const server = new McpServer({ name: "azoth", version: about.version });
+  const annotations = { readOnlyHint: true, openWorldHint: false };
+
+  server.registerTool(
+    "list_controls",
+    {
+      description: "List Azoth AI controls, optionally by MASTER-AI domain letter (M, A, S, T, E, R) or a keyword.",
+      inputSchema: { domain: z.enum(["M", "A", "S", "T", "E", "R"]).optional(), query: z.string().max(100).optional() },
+      annotations,
+    },
+    ({ domain, query }) => {
+      const q = query?.toLowerCase();
+      const found = controls.filter(
+        (c) => (!domain || c.id[4] === domain) && (!q || `${c.name} ${c.statement}`.toLowerCase().includes(q)),
+      );
+      return reply({ count: found.length, controls: found.map(summary) });
+    },
+  );
+
+  server.registerTool(
+    "get_control",
+    {
+      description: "Get one control in full: how to verify it, its mappings, evidence and related verification tools.",
+      inputSchema: { id: z.string().max(20).describe("e.g. ACM-M1") },
+      annotations,
+    },
+    ({ id }) => {
+      const c = controls.find((x) => x.id === id.trim().toUpperCase());
+      if (!c) return fail(`No control ${id}. Use list_controls to see valid IDs.`);
+      return reply({
+        control: { ...c, domain: domainOf(c), evidence: evidence.filter((e) => c.evidence.includes(e.id)) },
+        verification_tools: tools.filter((t) => t.controls.includes(c.id)).map((t) => ({ tool: t.tool, link: t.link })),
+      });
+    },
+  );
+
+  server.registerTool(
+    "map_from_requirement",
+    {
+      description:
+        "Find the controls mapped to a requirement. Examples: eu_ai_act '14'; nist_ai_rmf 'MEASURE 2.11' or 'GOVERN 1'; iso_42001 'A.6'; eu_pld '10'.",
+      inputSchema: { framework: z.enum(FW), reference: z.string().min(1).max(40) },
+      annotations,
+    },
+    ({ framework, reference }) => {
+      const want = norm(reference);
+      const found = controls.filter((c) => refsOf(c, framework).some((r) => refMatches(r, want)));
+      return reply({
+        framework,
+        reference,
+        count: found.length,
+        controls: found.map((c) => ({ ...summary(c), fit: c[framework].fit })),
+        ...(found.length ? {} : { gap: "No Azoth control is mapped to this reference. That does not mean there is no obligation." }),
+      });
+    },
+  );
+
+  server.registerTool(
+    "get_evidence",
+    {
+      description: "Get evidence artefacts and what an auditor would look for. Give a control ID, an evidence ID, or neither for all.",
+      inputSchema: { control_id: z.string().max(20).optional(), evidence_id: z.string().max(20).optional() },
+      annotations,
+    },
+    ({ control_id, evidence_id }) => {
+      let found = evidence;
+      if (control_id) {
+        const c = controls.find((x) => x.id === control_id.trim().toUpperCase());
+        if (!c) return fail(`No control ${control_id}.`);
+        found = found.filter((e) => c.evidence.includes(e.id));
+      }
+      if (evidence_id) found = found.filter((e) => e.id === evidence_id.trim().toUpperCase());
+      return reply({ count: found.length, evidence: found });
+    },
+  );
+
+  server.registerTool(
+    "find_verification_tools",
+    {
+      description: "Find tools that help verify a control, or search tools by keyword. A listing is not a test or endorsement.",
+      inputSchema: { control_id: z.string().max(20).optional(), query: z.string().max(100).optional() },
+      annotations,
+    },
+    ({ control_id, query }) => {
+      const id = control_id?.trim().toUpperCase();
+      const q = query?.toLowerCase();
+      const found = tools.filter(
+        (t) => (!id || t.controls.includes(id)) && (!q || Object.values(t).join(" ").toLowerCase().includes(q)),
+      );
+      return reply({ count: found.length, tools: found });
+    },
+  );
+
+  return server;
+}
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname !== "/mcp") {
+      return new Response(`Azoth MCP server ${about.version}. Connect your client to /mcp\n`, { status: url.pathname === "/" ? 200 : 404 });
+    }
+    if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
+    const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+    await buildServer().connect(transport);
+    return transport.handleRequest(request);
+  },
+};
