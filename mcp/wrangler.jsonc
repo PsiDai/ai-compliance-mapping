@@ -3,5 +3,7 @@
   "main": "src/index.js",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "mcp.alchemy.consulting", "custom_domain": true }],
+  "workers_dev": true,
   "observability": { "enabled": true }
 }
