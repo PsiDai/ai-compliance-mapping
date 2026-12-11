@@ -2,12 +2,11 @@ cff-version: 1.2.0
 message: "If you use Azoth, please cite it as below."
 title: "Azoth: AI Compliance Mapping"
 type: dataset
-version: 0.3.0
+version: 0.3.1
 date-released: 2026-12-11
-authors:
-  - family-names: Viney
-    given-names: David
-    affiliation: Alchemy Consulting
+authors: [{family-names: Viney, given-names: David, orcid: "https://orcid.org/0009-0008-6158-8086", affiliation: "Alchemy Consulting"}]
+abstract: "An open mapping from the EU AI Act, NIST AI RMF, ISO/IEC 42001 and other frameworks to a single set of AI controls and the audit evidence behind them. Also available as a read-only MCP server."
+keywords: [AI governance, AI compliance, EU AI Act, NIST AI RMF, ISO/IEC 42001, MCP]
 url: "https://alchemy.consulting/ai-compliance-mapping"
 repository-code: "https://github.com/PsiDai/ai-compliance-mapping"
 license: CC-BY-4.0
