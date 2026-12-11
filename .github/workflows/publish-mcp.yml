@@ -1,0 +1,23 @@
+name: publish-mcp
+
+# Publishes server.json to the official MCP Registry. Run by hand from the Actions tab.
+# Signs in with a short-lived GitHub OIDC token, so no secrets are stored.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download mcp-publisher (pinned version)
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.5/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
+      - name: Sign in and publish
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
