@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use Azoth, please cite it as below."
 title: "Azoth: AI Compliance Mapping"
 type: dataset
-version: 0.2.0
-date-released: 2026-12-10
+version: 0.3.0
+date-released: 2026-12-11
 authors:
   - family-names: Viney
     given-names: David
