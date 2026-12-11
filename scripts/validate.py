@@ -1,6 +1,6 @@
 """Fails if the data is inconsistent. Run before every build."""
 import re, sys
-from model import load, ROOT, FRAMEWORKS
+from model import load, ROOT, FRAMEWORKS, coverage
 
 def main():
     d, errors = load(), []
@@ -30,6 +30,8 @@ def main():
         errors += [f"{i}: no title for EU AI Act Article {a}" for a in c["eu_ai_act"]["refs"] if a not in fw["eu_ai_act_titles"]]
         errors += [f"{i}: unknown Singapore code {s}" for s in c["singapore"] if s not in fw["singapore"]]
         errors += [f"{i}: unknown PLD article {a}" for a in c["eu_pld"] if a not in fw["eu_pld_titles"]]
+    errors += [f"{k}: no control for {r}" for k, req in coverage(d).items() for r, ids_ in req.items() if not ids_]
+    errors += [f"assessment: {r} is not a listed requirement" for k, notes in d["assessment"].items() for r in notes if r not in d["requirements"][k]]
     errors += [f"evidence not used by any control: {e}" for e in ev if e not in used]
     for t in d["tools"]:
         errors += [f"tool {t['tool']}: unknown control {x}" for x in t["controls"] if x not in ids]

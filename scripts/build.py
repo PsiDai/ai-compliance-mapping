@@ -3,7 +3,7 @@ import csv, json
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
-from model import load, ROOT, FRAMEWORKS
+from model import load, ROOT, FRAMEWORKS, coverage
 
 REPO = "https://github.com/PsiDai/ai-compliance-mapping"
 HOME = "https://alchemy.consulting/ai-compliance-mapping"
@@ -45,14 +45,14 @@ def main():
         for a in eu["refs"]:
             status = "Article number and title from OJ text"
             if a in fw["eu_ai_act_amended"]:
-                status += "; amended by Reg. 2026/1744, wording to re-check"
+                status += "; amended by Reg. 2026/1744, checked against the amending text"
             maps.append([i, "EU AI Act", "Article " + a, fw["eu_ai_act_titles"][a], eu["fit"], status])
         maps += [[i, FRAMEWORKS["nist_ai_rmf"], r, "", nist["fit"], "ID and subject checked against NIST AIRC core"] for r in nist["refs"]]
         maps += [[i, FRAMEWORKS["iso_42001"], r, "", iso["fit"], "ID from secondary sources; check against a licensed copy"] for r in iso["refs"]]
         maps += [[i, "Singapore " + s["framework"], code, s["area"], "Partial", "Area or dimension level, from secondary sources"]
                  for code, s in zip(c["singapore"], sg)]
         maps += [[i, "EU Product Liability Directive 2024/2853", "Article " + a, fw["eu_pld_titles"][a], "Relevant evidence",
-                  "From a law firm guide; check against OJ text"] for a in c["eu_pld"]]
+                  "Checked against the Official Journal text"] for a in c["eu_pld"]]
         links += [[i, e] for e in c["evidence"]]
     n, nl = len(ctr) + 1, len(links) + 1
     evr = [[e["id"], e["artefact"], e["auditor_looks_for"], f"=COUNTIF(Links!$B$2:$B${nl},A{k})"]
@@ -73,6 +73,15 @@ def main():
     sheet(wb.create_sheet("Mappings"), ["Control ID", "Framework", "Reference", "Title or area", "Fit of control to framework", "Check status"],
           maps, [11, 38, 14, 52, 18, 62], "B2")
     sheet(wb.create_sheet("Links"), ["Control ID", "Evidence ID"], links, [11, 13], "B2")
+    names = {**FRAMEWORKS, "eu_pld": "EU Product Liability Directive", "singapore": "Singapore frameworks"}
+    def rating(k, r):
+        if k == "singapore":
+            return ["Not rated", "Mapped at area level from secondary sources."]
+        note = d["assessment"].get(k, {}).get(r)
+        met = "Part" if note else "Met"
+        return [met + (" (provisional)" if k == "iso_42001" else ""), note or ""]
+    cov = [[names[k], r, ", ".join(v), *rating(k, r)] for k, req in coverage(d).items() for r, v in req.items()]
+    sheet(wb.create_sheet("Coverage"), ["Framework", "Requirement", "Controls that answer it", "Rating", "What is missing"], cov, [24, 16, 36, 18, 90], "C2")
     summ = [["Controls", f"=COUNTA(Controls!B2:B{n})"], ["Evidence artefacts", f"=COUNTA(Evidence!A2:A{len(evr)+1})"],
             ["Verification tools", f"=COUNTA('Verification tools'!A2:A{len(tools)+1})"]]
     for col, label in (("J", "EU AI Act"), ("L", "NIST AI RMF"), ("N", "ISO/IEC 42001")):
