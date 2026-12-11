@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "consulting.alchemy/azoth",
+  "name": "io.github.PsiDai/azoth",
   "title": "Azoth AI Compliance Mapping",
   "description": "AI controls and audit evidence mapped to the EU AI Act, ISO 42001, NIST AI RMF and more.",
   "version": "0.3.0",
