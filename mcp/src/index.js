@@ -29,7 +29,7 @@ function buildServer() {
       title: "List AI controls",
       description: "List Azoth AI controls, optionally by MASTER-AI domain letter (M, A, S, T, E, R) or a keyword.",
       inputSchema: { domain: z.enum(["M", "A", "S", "T", "E", "R"]).optional(), query: z.string().max(100).optional() },
-      annotations,
+      annotations: { ...annotations, title: "List AI controls" },
     },
     ({ domain, query }) => {
       const q = query?.toLowerCase();
@@ -46,7 +46,7 @@ function buildServer() {
       title: "Get control details",
       description: "Get one control in full: how to verify it, its mappings, evidence and related verification tools.",
       inputSchema: { id: z.string().max(20).describe("e.g. ACM-M1") },
-      annotations,
+      annotations: { ...annotations, title: "Get control details" },
     },
     ({ id }) => {
       const c = controls.find((x) => x.id === id.trim().toUpperCase());
@@ -65,7 +65,7 @@ function buildServer() {
       description:
         "Find the controls mapped to a requirement. Examples: eu_ai_act '14'; nist_ai_rmf 'MEASURE 2.11' or 'GOVERN 1'; iso_42001 'A.6'; eu_pld '10'.",
       inputSchema: { framework: z.enum(FW), reference: z.string().min(1).max(40) },
-      annotations,
+      annotations: { ...annotations, title: "Map a requirement to controls" },
     },
     ({ framework, reference }) => {
       const want = norm(reference);
@@ -86,7 +86,7 @@ function buildServer() {
       title: "Get audit evidence",
       description: "Get evidence artefacts and what an auditor would look for. Give a control ID, an evidence ID, or neither for all.",
       inputSchema: { control_id: z.string().max(20).optional(), evidence_id: z.string().max(20).optional() },
-      annotations,
+      annotations: { ...annotations, title: "Get audit evidence" },
     },
     ({ control_id, evidence_id }) => {
       let found = evidence;
@@ -106,7 +106,7 @@ function buildServer() {
       title: "Find verification tools",
       description: "Find tools that help verify a control, or search tools by keyword. A listing is not a test or endorsement.",
       inputSchema: { control_id: z.string().max(20).optional(), query: z.string().max(100).optional() },
-      annotations,
+      annotations: { ...annotations, title: "Find verification tools" },
     },
     ({ control_id, query }) => {
       const id = control_id?.trim().toUpperCase();
