@@ -1,0 +1,6 @@
+# Rating of each requirement against all the controls mapped to it, taken together.
+# Listed here: met only in part, with what is missing. Anything not listed is rated met.
+# Basis: NIST against AIRC core wording; EU AI Act and Product Liability Directive against Official
+# Journal text, including Reg. 2026/1744; ISO/IEC 42001 from secondary summaries, so provisional.
+# Singapore is mapped at area level and is not rated.
+eu_ai_act: {}

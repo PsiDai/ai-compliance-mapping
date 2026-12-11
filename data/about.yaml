@@ -1,6 +1,6 @@
 # Version, report format and sources. Change version and date for each release.
-version: 0.2.0
-date: '2026-12-10'
+version: 0.3.0
+date: '2026-12-11'
 status: Draft for comment
 report_format:
 - field: System and version tested
@@ -37,12 +37,19 @@ sources_and_checks:
   detail: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 - item: ISO/IEC 42001
   detail: 'Reference IDs only. Annex A numbering: https://enactia.com/iso-42001-annex-a-controls/  Clause
-    numbers and all fits to be checked against a licensed copy.'
+    numbers, clause content (from secondary summaries) and all fits to be checked against a licensed copy.'
 - item: Singapore
   detail: https://nhimg.org/singapore-ai-governance-framework-guide  and https://asktraining.com.sg/blog/ai-governance-in-singapore-the-frameworks-rules-and-skills-every-professional-should-know/  Voluntary
     guidance, mapped at area level.
 - item: Product Liability Directive
-  detail: https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng  Article summaries from https://cms.law/en/int/publication/the-new-eu-product-liability-directive-eu-2024-2853
+  detail: 'https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng  Mapped from the Official Journal text.'
+- item: EU AI Act dates
+  detail: 'As amended by Reg. 2026/1744: high-risk systems in Annex III from 2 December 2027, AI in regulated
+    products (Annex I) from 2 August 2028. Machine-readable marking for generative systems already on the
+    market before 2 August 2026 from 2 December 2026.'
+- item: Not covered
+  detail: GDPR and UK law beyond data protection alignment, sector rules, the NIST Generative AI Profile
+    (AI 600-1), NIST's draft SI RMF 2.0 (9 December 2026) and national transposition of the Product Liability Directive.
 - item: MIT AI Risk Repository
   detail: https://airisk.mit.edu/  (domain level; draft judgement)
 - item: Fit ratings

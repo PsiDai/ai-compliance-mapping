@@ -1,10 +1,12 @@
 # One entry per control. IDs are permanent: never renumber or reuse one.
 - id: ACM-M1
   name: AI system inventory
-  statement: Keep a current register of every AI system built, bought or embedded, with owner, purpose,
-    role and risk class.
+  statement: Keep a current register of every AI system built, bought, sold or embedded, with owner, supplier,
+    purpose, role, risk class, the data, tools and computing it depends on, which version is running where,
+    and who relies on it or its outputs.
   how_to_verify: Take five AI tools found in expenses, browser or network records and check each is on
-    the register.
+    the register. For one system, name the version in use and everyone who would need telling if it were
+    wrong.
   evidence:
   - ACM-EV-01
   mit_domains:
@@ -22,37 +24,63 @@
   iso_42001:
     refs:
     - A.4.2
+    - A.4.3
     - A.4.4
     - A.4.5
     fit: Partial
   singapore:
   - K1
-  eu_pld: []
+  eu_pld:
+  - '8'
 - id: ACM-M2
   name: Pre-deployment approval and testing
-  statement: Test each system against defined metrics and record a go or no-go decision before use.
+  statement: Before you use or sell a system, define its purpose, intended users and setting, scope, requirements
+    including accessibility, expected benefit, likely cost of errors and any non-AI alternative. Test
+    it against set metrics in conditions like real use, with representative and protected people where
+    testing involves them, with their consent and any approval or registration the law requires, and note
+    any risk that cannot be measured. Go live only on a recorded go or no-go decision, against go-live
+    criteria including acceptable open defects, with a cutover and deployment plan covering rollout, training,
+    support and fallback.
   how_to_verify: Pick a live system. Check the approval pre-dates go-live and the metrics and thresholds
-    pre-date the results.
+    pre-date the results. Check the expected benefit and scope were written down before go-live. Check
+    the open defects at go-live against the criteria. Check the cutover and deployment plan was approved
+    with the decision, including how to fall back.
   evidence:
   - ACM-EV-02
   - ACM-EV-03
+  - ACM-EV-24
   mit_domains:
   - 7
   applies_to: Both
   eu_ai_act:
     refs:
+    - '8'
     - '9'
+    - '16'
     - '43'
+    - '60'
+    - '61'
     fit: Partial
   nist_ai_rmf:
     refs:
+    - MANAGE 1.1
+    - MANAGE 2.1
+    - MAP 1.1
+    - MAP 1.4
+    - MAP 1.6
+    - MAP 3.1
+    - MAP 3.3
+    - MEASURE 1.1
     - MEASURE 2.1
+    - MEASURE 2.2
     - MEASURE 2.3
     - MEASURE 2.5
-    - MANAGE 1.1
+    - MEASURE 3.2
+    - MAP 3.2
     fit: Full
   iso_42001:
     refs:
+    - A.6.2.2
     - A.6.2.4
     - A.6.2.5
     fit: Full
@@ -64,12 +92,15 @@
   - '7'
 - id: ACM-M3
   name: Production monitoring
-  statement: Watch live performance against thresholds, including drift, outcomes by group, narrowing
-    variety of outputs and unusual agent behaviour, and act on breaches.
+  statement: Use each system within its instructions. Watch live performance against thresholds, including
+    drift, feedback loops, outcomes by group, narrowing variety of outputs and unusual agent behaviour,
+    and act on breaches. Check with users and domain experts that the measures reflect real use and that
+    the expected benefit is being delivered.
   how_to_verify: 'Take the last three threshold breaches and trace each to an action. No breaches ever:
-    test that an alert fires.'
+    test that an alert fires. Ask when users or domain experts last reviewed the measures, and what changed.'
   evidence:
   - ACM-EV-04
+  - ACM-EV-24
   mit_domains:
   - 7
   applies_to: Both
@@ -80,9 +111,13 @@
     fit: Full
   nist_ai_rmf:
     refs:
+    - MANAGE 2.2
+    - MANAGE 4.1
     - MEASURE 2.4
     - MEASURE 3.1
-    - MANAGE 4.1
+    - MEASURE 4.1
+    - MEASURE 4.2
+    - MEASURE 4.3
     fit: Full
   iso_42001:
     refs:
@@ -93,10 +128,14 @@
   - K3
   - D3
   eu_pld:
+  - '7'
   - '11'
 - id: ACM-M4
   name: Change and update control
-  statement: Assess, test and approve changes, including whether a change is substantial.
+  statement: Follow a defined design and development process. Assess, test and approve changes, including
+    whether a change is substantial or makes you its manufacturer, record the model, prompt, data and
+    configuration behind each release, and improve from what you learn. Put supplier-driven model and
+    feature changes through the same change control.
   how_to_verify: Compare the version in production with the change log. Check the last model or prompt
     change was tested.
   evidence:
@@ -118,12 +157,14 @@
     fit: Partial
   iso_42001:
     refs:
-    - A.6.2.6
     - A.6.1.3
+    - A.6.2.6
     fit: Partial
   singapore:
   - K3
   eu_pld:
+  - '4'
+  - '8'
   - '11'
   - '17'
 - id: ACM-M5
@@ -155,7 +196,9 @@
   - '11'
 - id: ACM-M6
   name: Technical documentation
-  statement: Maintain a technical file that shows how the system was designed, built and assessed.
+  statement: For what you build or sell, maintain a technical file that shows how the system was designed,
+    built and assessed, keep it for as long as the law requires, and give those who build on your model
+    or system what they need to use it lawfully.
   how_to_verify: Ask someone outside the build team to answer how the system was tested using only the
     file.
   evidence:
@@ -165,8 +208,11 @@
   applies_to: Provider
   eu_ai_act:
     refs:
+    - '8'
     - '11'
     - '18'
+    - '25'
+    - '53'
     fit: Full
   nist_ai_rmf:
     refs:
@@ -186,7 +232,8 @@
 - id: ACM-M7
   name: Accuracy, resilience and adversarial testing
   statement: Set and sustain levels of accuracy and resilience, and attack the system as an adversary
-    would (red-teaming, prompt injection, poisoning) before release and on change.
+    would (red-teaming, prompt injection, poisoning) before release and on change. Check it fails safely,
+    and protect the model and its infrastructure.
   how_to_verify: Check the tests ran on the live version, then re-run a sample of past successful attacks.
   evidence:
   - ACM-EV-03
@@ -200,6 +247,7 @@
   eu_ai_act:
     refs:
     - '15'
+    - '55'
     fit: Full
   nist_ai_rmf:
     refs:
@@ -219,21 +267,32 @@
   - '11'
 - id: ACM-M8
   name: Conformity, declaration and registration
-  statement: Complete conformity assessment, declaration, marking and any registration or filing the law
-    requires before market.
+  statement: Before you sell a system, use one you built or, as a public body, use a high-risk one, complete
+    any conformity assessment, declaration, marking and registration, notification or filing the law requires.
+    Appoint a local representative where required, keep the records and cooperate with authorities. If
+    you import, resell or act as representative, check these are in place, and if they are not, refuse
+    or withdraw and tell the authority. Show the required names and contact details.
   how_to_verify: Look up the registration or filing and match system name and version to what is live.
   evidence:
   - ACM-EV-08
   mit_domains:
   - 7
-  applies_to: Provider
+  applies_to: Both
   eu_ai_act:
     refs:
+    - '11'
+    - '18'
+    - '21'
+    - '22'
+    - '23'
+    - '24'
     - '43'
     - '44'
     - '47'
     - '48'
     - '49'
+    - '52'
+    - '54'
     - '71'
     fit: Full
   nist_ai_rmf:
@@ -288,6 +347,7 @@
   applies_to: Both
   eu_ai_act:
     refs:
+    - '5'
     - '9'
     - '15'
     fit: Partial
@@ -360,7 +420,6 @@
     fit: Full
   iso_42001:
     refs:
-    - A.6.2.2
     - A.6.2.7
     fit: Partial
   singapore:
@@ -368,7 +427,8 @@
   eu_pld: []
 - id: ACM-A2
   name: Explanation and instructions for use
-  statement: Give deployers clear instructions and affected people a plain-language explanation of decisions.
+  statement: Give those who buy or use it clear instructions, including the risks that remain, and affected
+    people a plain-language explanation of decisions.
   how_to_verify: Give the notice to a typical user or affected person and ask them to say what it means
     and how to challenge.
   evidence:
@@ -386,6 +446,8 @@
     fit: Full
   nist_ai_rmf:
     refs:
+    - MANAGE 1.4
+    - MAP 2.2
     - MEASURE 2.8
     - MEASURE 2.9
     fit: Partial
@@ -400,8 +462,9 @@
   - '7'
 - id: ACM-A3
   name: Disclosure and content provenance
-  statement: Tell people when they are dealing with AI or seeing synthetic content, and mark generated
-    content so its origin can be checked.
+  statement: Tell people, including affected workers, when they are dealing with AI, are subject to it
+    in a decision, or are seeing synthetic content (and tell worker representatives before use at work),
+    and mark generated content so its origin can be checked.
   how_to_verify: Walk the user journey. Check the notice appears and generated files carry a readable
     marker.
   evidence:
@@ -430,7 +493,8 @@
   eu_pld: []
 - id: ACM-A4
   name: Auditability, logging and decision records
-  statement: Log events and decisions so that outcomes can be traced and shown to a regulator.
+  statement: Log events and decisions, and keep the logs for the required period, so that outcomes can
+    be traced and shown to a regulator.
   how_to_verify: Pick a past decision and reconstruct input, version, output and who acted.
   evidence:
   - ACM-EV-11
@@ -460,7 +524,7 @@
   - '10'
 - id: ACM-S1
   name: AI visible in bought software
-  statement: Find AI features inside purchased products and services and add them to the register.
+  statement: Find AI features inside products and services you buy and add them to the register.
   how_to_verify: Take the top ten software suppliers and check their release notes for AI features against
     the register.
   evidence:
@@ -485,8 +549,11 @@
   eu_pld: []
 - id: ACM-S2
   name: Supplier due diligence
-  statement: Assess suppliers, models and data sources before adoption.
-  how_to_verify: Check the file for the newest supplier was complete before first use.
+  statement: Before you buy or adopt, assess suppliers, models and data sources, including your right
+    to use what they supply. Ask for evidence such as test reports and ISO/IEC 42001 or other certificates,
+    and record the controls you apply yourself to each component, bought or built.
+  how_to_verify: Check the file for the newest supplier was complete before first use. Check what each
+    certificate actually covers, and name your own control on one component.
   evidence:
   - ACM-EV-12
   mit_domains:
@@ -512,8 +579,11 @@
   eu_pld: []
 - id: ACM-S3
   name: Contract assurances
-  statement: Put information, access, safety, compliance and liability terms into supplier contracts.
-  how_to_verify: Read two contracts against the clause schedule.
+  statement: Put information, access, safety, compliance, insurance and liability terms, with regular
+    bias and performance test reports, into contracts, both when you buy and when you sell, and state
+    who is responsible for what. Require notice of defects and model changes within a set time.
+  how_to_verify: Read two contracts against the clause schedule. Include a customer contract if you supply
+    AI to others.
   evidence:
   - ACM-EV-13
   mit_domains:
@@ -531,14 +601,19 @@
     refs:
     - A.10.2
     - A.10.3
+    - A.10.4
     fit: Partial
   singapore:
   - G1
-  eu_pld: []
+  eu_pld:
+  - '12'
 - id: ACM-S4
   name: Ongoing supplier monitoring and contingency
-  statement: Monitor suppliers and keep a tested fallback for failure or withdrawal.
-  how_to_verify: Ask for evidence that the fallback has been exercised.
+  statement: Monitor suppliers, and the models you build on, checking their test reports, certificates
+    and insurance cover on a set cycle, and keep a tested fallback for failure or withdrawal. Their evidence
+    supports your own testing and does not replace it.
+  how_to_verify: Ask for evidence that the fallback has been exercised. Check the latest supplier report,
+    certificate and insurance are in date and were reviewed.
   evidence:
   - ACM-EV-14
   mit_domains:
@@ -555,14 +630,16 @@
     fit: Full
   iso_42001:
     refs:
+    - '8.1'
     - A.10.3
     fit: Partial
   singapore: []
   eu_pld: []
 - id: ACM-T1
   name: Data quality
-  statement: Ensure data is relevant, representative and as error-free as the use requires, and control
-    recycled synthetic data that narrows what the model knows.
+  statement: Ensure data, including what you feed into bought systems, is relevant, representative and
+    as error-free as the use requires, and control recycled synthetic data that narrows what the model
+    knows.
   how_to_verify: Compare the data with the population the system is used on. Check the share and origin
     of synthetic data.
   evidence:
@@ -570,7 +647,7 @@
   mit_domains:
   - 1
   - 7
-  applies_to: Provider
+  applies_to: Both
   eu_ai_act:
     refs:
     - '10'
@@ -591,7 +668,9 @@
   eu_pld: []
 - id: ACM-T2
   name: Training data documentation
-  statement: Record data sources, collection, preparation, assumptions and gaps.
+  statement: Record data sources, collection, preparation, assumptions and gaps, and the right to use
+    the data. If you provide a general-purpose model, respect copyright opt-outs and publish a summary
+    of the training content.
   how_to_verify: Check the data sheet matches the datasets actually used for the live version.
   evidence:
   - ACM-EV-15
@@ -603,6 +682,7 @@
     refs:
     - '10'
     - '11'
+    - '53'
     fit: Full
   nist_ai_rmf:
     refs:
@@ -705,7 +785,8 @@
   eu_pld: []
 - id: ACM-E1
   name: AI literacy
-  statement: Take measures to build the AI literacy of staff and others operating AI for you.
+  statement: Take measures to build the AI literacy of staff and others operating AI for you, including
+    the AI policy and their part in it, when to doubt, challenge and stop it, and that safety comes first.
   how_to_verify: Ask three users what the system gets wrong and when they should not rely on it.
   evidence:
   - ACM-EV-18
@@ -719,6 +800,8 @@
   nist_ai_rmf:
     refs:
     - GOVERN 2.2
+    - MAP 3.4
+    - GOVERN 4.1
     fit: Full
   iso_42001:
     refs:
@@ -731,10 +814,10 @@
   eu_pld: []
 - id: ACM-E2
   name: Human oversight design
-  statement: Design and staff oversight so people can understand, override and stop the system, and regularly
-    review a sample of what it excluded, not only what it put forward.
+  statement: Design and staff oversight so people can understand, override and stop the system without
+    over-relying on it, and regularly review a sample of what it excluded, not only what it put forward.
   how_to_verify: Check the review log for excluded cases and for overrides. No overrides ever is a question
-    to ask.
+    to ask. For remote biometric identification, check two people confirm each match before action.
   evidence:
   - ACM-EV-19
   mit_domains:
@@ -762,8 +845,10 @@
   eu_pld: []
 - id: ACM-E3
   name: Escalation and challenge
-  statement: Give users and affected people routes to report problems, complain and appeal.
-  how_to_verify: Raise a test complaint and time the response.
+  statement: Give staff, users and affected people routes to give feedback, report problems (with protection
+    for those who do), complain and appeal, and feed what you learn back into the system.
+  how_to_verify: Raise a test complaint and time the response. Trace one piece of outside feedback to
+    a decision or change.
   evidence:
   - ACM-EV-20
   mit_domains:
@@ -774,11 +859,15 @@
     - '26'
     - '85'
     - '86'
+    - '87'
     fit: Partial
   nist_ai_rmf:
     refs:
-    - MEASURE 3.3
+    - GOVERN 5.1
+    - GOVERN 5.2
     - MANAGE 4.1
+    - MAP 5.2
+    - MEASURE 3.3
     fit: Full
   iso_42001:
     refs:
@@ -790,8 +879,15 @@
   eu_pld: []
 - id: ACM-E4
   name: Leadership accountability
-  statement: Name accountable executives and clear roles for AI risk.
-  how_to_verify: Ask the named executive what AI risk decision they last took.
+  statement: Name accountable executives and clear roles for AI risk, drawing on a mix of disciplines,
+    including cyber. Use existing programme, change and service forums where possible, and set what each
+    must report and escalate to AI Governance (AIG). AIG could be a wholly new group, or simply a new
+    agenda item for an existing risk or executive committee. AIG uniquely sets the overall AI policy,
+    provides the resources, makes decisions by exception and maintains the overall view, with decisions
+    and actions logged.
+  how_to_verify: Ask the named executive what AI risk decision they last took. Show one thing AIG stopped,
+    changed or sent back, and one escalation from each forum. Check one live system AIG sampled without
+    any exception being raised.
   evidence:
   - ACM-EV-21
   mit_domains:
@@ -807,10 +903,14 @@
     refs:
     - GOVERN 2.1
     - GOVERN 2.3
+    - GOVERN 3.1
+    - MAP 1.2
     fit: Full
   iso_42001:
     refs:
+    - '5.1'
     - '5.3'
+    - '7.1'
     - A.3.2
     fit: Full
   singapore:
@@ -820,7 +920,9 @@
   eu_pld: []
 - id: ACM-R1
   name: Risk classification, prohibited uses and role
-  statement: Screen each use for prohibitions, risk tier and whether you are provider, deployer or both.
+  statement: 'Screen each use for prohibitions, risk tier and whether you build, buy or sell, and your
+    legal role: provider, deployer, importer, distributor or representative, and whether product liability
+    treats you as the manufacturer (own name on it, own use, or substantial change).'
   how_to_verify: Reclassify two systems independently and compare.
   evidence:
   - ACM-EV-22
@@ -832,6 +934,9 @@
     refs:
     - '5'
     - '6'
+    - '22'
+    - '23'
+    - '24'
     - '25'
     fit: Full
   nist_ai_rmf:
@@ -847,10 +952,15 @@
     fit: Partial
   singapore:
   - D1
-  eu_pld: []
+  eu_pld:
+  - '4'
+  - '8'
 - id: ACM-R2
   name: Impact assessments
-  statement: Assess effects on people, rights, groups and society before use.
+  statement: Assess effects on people (including children and other vulnerable groups), rights, groups,
+    society and the environment before use, allowing for foreseeable misuse, and share the findings with
+    those who need them, including regulators where required. If you provide a general-purpose model with
+    systemic risk, also assess and reduce those risks across the EU.
   how_to_verify: Check affected groups were identified and a mitigation was actually implemented.
   evidence:
   - ACM-EV-23
@@ -862,11 +972,14 @@
     refs:
     - '9'
     - '27'
+    - '55'
     fit: Full
   nist_ai_rmf:
     refs:
-    - MAP 5.1
+    - GOVERN 4.2
     - MAP 3.2
+    - MAP 5.1
+    - MEASURE 2.12
     fit: Full
   iso_42001:
     refs:
@@ -883,8 +996,15 @@
   eu_pld: []
 - id: ACM-R3
   name: Incident response and reporting
-  statement: Detect, contain, correct and report serious incidents to regulators and those affected.
-  how_to_verify: Run a tabletop on one scenario against the reporting deadlines.
+  statement: Detect, contain, correct and report serious incidents to regulators, those affected and others
+    in the supply chain, within legal deadlines and without disturbing the evidence, and share what you
+    learn. Agree in advance when to warn, restrict, roll back, withdraw or recall. Confirm the fix has
+    reached every system in use, revisit decisions already affected, and log every defect from testing
+    onwards and every audit finding, its cost, and why any was dismissed.
+  how_to_verify: Run a tabletop on one scenario against the reporting deadlines. Take the last fix and
+    show it reached every system and affected decision, and read one dismissed defect. Check reports met
+    their legal deadlines (under the EU AI Act no more than 15 days, 10 for a death, 2 for the most severe)
+    and that the system was not altered before the cause was recorded.
   evidence:
   - ACM-EV-24
   mit_domains:
@@ -892,28 +1012,36 @@
   applies_to: Both
   eu_ai_act:
     refs:
-    - '73'
     - '20'
     - '26'
+    - '55'
+    - '73'
+    - '79'
+    - '82'
     fit: Full
   nist_ai_rmf:
     refs:
     - MANAGE 2.3
     - MANAGE 4.3
     - GOVERN 4.3
+    - MAP 3.2
     fit: Partial
   iso_42001:
     refs:
-    - A.8.4
     - '10.2'
+    - A.8.4
     fit: Partial
   singapore:
   - G4
-  eu_pld: []
+  eu_pld:
+  - '7'
 - id: ACM-R4
   name: Risk review cycles
   statement: Re-score risks on a set cycle and on triggers, using monitoring results and incidents reported
-    by others.
+    by others. Keep risks you cannot measure on the register and track them by judgement. Judge each against
+    a stated appetite for risk and acceptance criteria, decide how to treat each priority risk, record
+    who accepted what remains, and check that tests and measures still work. Record which controls apply
+    and why any are left out.
   how_to_verify: Check the register changed after the last incident or monitoring breach.
   evidence:
   - ACM-EV-25
@@ -927,14 +1055,24 @@
     fit: Full
   nist_ai_rmf:
     refs:
+    - GOVERN 1.3
     - GOVERN 1.5
+    - MANAGE 1.2
+    - MANAGE 1.3
+    - MANAGE 1.4
+    - MAP 1.5
     - MEASURE 1.2
+    - MEASURE 2.13
     - MEASURE 3.1
+    - MEASURE 3.2
     fit: Full
   iso_42001:
     refs:
+    - 6.1.1
     - 6.1.2
+    - 6.1.3
     - '8.2'
+    - '8.3'
     - '9.3'
     fit: Full
   singapore:
@@ -942,9 +1080,15 @@
   eu_pld: []
 - id: ACM-R5
   name: Link to enterprise risk, audit and board
-  statement: Feed AI risk into enterprise risk, internal audit and board reporting.
-  how_to_verify: Find AI risk in the audit plan and last board pack.
+  statement: Feed AI risk into enterprise risk, internal audit and board reporting, reporting AI and cyber
+    risk together. Have people who did not build each system assess it before use and at reviews, using
+    outside assessors where risk is high. Audit the management system on a planned programme, and have
+    top management review it at set intervals.
+  how_to_verify: Find AI risk in the audit plan and last board pack. Name who assessed the last high-risk
+    system and show they did not build it. Read the last audit and management review, and trace one finding
+    to its fix.
   evidence:
+  - ACM-EV-03
   - ACM-EV-21
   - ACM-EV-25
   mit_domains:
@@ -970,8 +1114,15 @@
   eu_pld: []
 - id: ACM-R6
   name: AI policy and quality management
-  statement: Run a documented AI policy and quality management system covering these controls.
-  how_to_verify: Check the policy version, approval date and that staff can find it.
+  statement: Run a documented AI policy and management system covering these controls, with a stated scope
+    that reflects your context and what interested parties require. Keep a list of the laws, contracts,
+    standards and obligations that apply. Set objectives for responsible development and use, with owners,
+    dates and measures. State what staff may and may not use AI for and how exceptions are approved. Control
+    its documents, plan changes to it, say what is communicated to whom and when, expect people to challenge,
+    and review and improve it at least yearly.
+  how_to_verify: Check the policy version, approval date and that staff can find it. Pick one obligation
+    from the list and find the control that meets it. Check the scope is written down, and take one objective
+    and show its owner, date and current measure.
   evidence:
   - ACM-EV-26
   mit_domains:
@@ -985,31 +1136,49 @@
     fit: Full
   nist_ai_rmf:
     refs:
+    - GOVERN 1.1
     - GOVERN 1.2
     - GOVERN 1.4
+    - GOVERN 4.1
+    - MAP 1.3
     fit: Partial
   iso_42001:
     refs:
+    - '4.1'
+    - '4.2'
+    - '4.3'
+    - '4.4'
     - '5.2'
+    - '6.2'
+    - '6.3'
+    - '7.4'
+    - '7.5'
+    - '8.1'
+    - '10.1'
     - A.2.2
     - A.2.3
     - A.2.4
+    - A.6.1.2
+    - A.9.3
     fit: Full
   singapore:
   - K1
   eu_pld: []
 - id: ACM-R7
   name: Product liability readiness
-  statement: Keep the safety evidence needed to answer a defect claim and be ready to disclose it.
+  statement: For what you sell, or build and use, keep the safety evidence to answer a defect claim and
+    disclose it, for at least 10 years, and keep supplying safety and security fixes while you control
+    the software.
   how_to_verify: 'Mock a disclosure order: produce the safety evidence for a released version within a
-    set time.'
+    set time. Take a product or system released more than a year ago: show its safety evidence can still
+    be produced, and that known safety and security fixes reached it.'
   evidence:
   - ACM-EV-27
   - ACM-EV-07
   - ACM-EV-11
   mit_domains:
   - 7
-  applies_to: Provider
+  applies_to: Both
   eu_ai_act:
     refs: []
     fit: None
@@ -1023,6 +1192,7 @@
   - G1
   eu_pld:
   - '7'
+  - '8'
   - '9'
   - '10'
   - '11'

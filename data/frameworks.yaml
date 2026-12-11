@@ -19,6 +19,7 @@ eu_ai_act_titles:
   4a: Special category data for bias detection (added by Reg. 2026/1744)
   '5': Prohibited AI practices
   '6': Classification of high-risk systems
+  '8': Compliance with the requirements
   '9': Risk management system
   '10': Data and data governance
   '11': Technical documentation
@@ -32,6 +33,9 @@ eu_ai_act_titles:
   '19': Automatically generated logs
   '20': Corrective actions and duty of information
   '21': Cooperation with competent authorities
+  '22': Authorised representatives of providers of high-risk systems
+  '23': Obligations of importers
+  '24': Obligations of distributors
   '25': Responsibilities along the AI value chain
   '26': Obligations of deployers
   '27': Fundamental rights impact assessment
@@ -41,20 +45,36 @@ eu_ai_act_titles:
   '48': CE marking
   '49': Registration
   '50': Transparency obligations for certain AI systems
+  '52': Notification of general-purpose AI models with systemic risk
+  '53': Obligations for providers of general-purpose AI models
+  '54': Authorised representatives of providers of general-purpose AI models
+  '55': Obligations of providers of general-purpose AI models with systemic risk
+  '60': Testing in real world conditions
+  '61': Informed consent to real world testing
   '63': Derogations for specific operators
   '71': EU database for high-risk systems
   '72': Post-market monitoring
   '73': Reporting of serious incidents
+  '79': Dealing with AI systems presenting a risk
+  '82': Compliant AI systems which present a risk
   '85': Right to lodge a complaint
   '86': Right to explanation of individual decision-making
+  '87': Reporting of infringements and protection of reporting persons
 eu_ai_act_amended:
-- '17'
 - '4'
-- '43'
-- '49'
 - 4a
 - '5'
 - '6'
+- '10'
+- '11'
+- '17'
+- '25'
+- '27'
+- '43'
+- '49'
+- '50'
+- '60'
+- '72'
 singapore:
   K1:
     framework: MGF 2020
@@ -102,8 +122,11 @@ singapore:
     framework: Agentic 2026
     area: Enable end-user responsibility
 eu_pld_titles:
+  '4': 'Definitions: product, manufacturer, control, substantial modification'
   '7': Defectiveness
+  '8': Economic operators liable
   '9': Disclosure of evidence
   '10': Burden of proof and presumptions
-  '11': Exemptions
+  '11': Exemption from liability
+  '12': Liability of multiple economic operators
   '17': Expiry period
