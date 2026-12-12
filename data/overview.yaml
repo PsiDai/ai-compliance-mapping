@@ -1,0 +1,102 @@
+# Text of the Overview tab. {counts} and {version} are filled in by scripts/build.py.
+title: 'Azoth: AI Compliance Mapping'
+strapline: One set of controls and evidence that answers the EU AI Act, NIST AI RMF, ISO/IEC 42001, Singapore
+  guidance and the EU Product Liability Directive.
+footer: Azoth is a trademark of Alchemy Consulting Services Limited. Data under CC BY 4.0, code under
+  Apache 2.0. Draft for comment.
+sections:
+- heading: What this is
+  rows:
+  - - The idea
+    - Each framework asks for much the same things in different words. Azoth maps them all onto one minimum
+      set of controls, plus the evidence an auditor would expect to see for each. Do those controls well
+      and you answer every framework listed here, instead of running a separate programme for each.
+  - - What is in it
+    - '{counts}'
+  - - What it is not
+    - Not legal advice, not an assurance opinion and not a certification scheme. Fit ratings are draft
+      judgements for comment. Check anything you rely on against the source texts and, for ISO/IEC 42001,
+      a licensed copy.
+- heading: 'How to use it: pick your starting point'
+  rows:
+  - - 1. I have a requirement
+    - Go to Coverage. Find the framework and clause (for example EU AI Act Art. 14 or NIST GOVERN 1.1).
+      The row shows which controls answer it, how well, and what is missing. Then open those control IDs
+      in Controls.
+  - - 2. I want to know what to do
+    - Go to Controls. Filter by MASTER-AI domain. Each row gives the control statement, how to verify
+      it, the evidence to keep, and the exact reference in each framework.
+  - - 3. I am preparing for an audit
+    - Go to Evidence. Each artefact lists what an auditor would look for and which controls it serves.
+      Build these once and reuse them across frameworks. Test report format shows what a good test report
+      contains.
+  - - 4. I need a tool to check a control
+    - 'Go to Verification tools. Filter on the control ID. A listing is not a test or endorsement: check
+      licence and current status first.'
+  - - 5. I want it in my own system
+    - Use the CSV and JSON files from the release, or connect an AI assistant to the read-only MCP server
+      (address below).
+- heading: Tab guide (click a name to jump)
+  kind: tabs
+  rows:
+  - - Changelog
+    - Every release, with its date, what changed and why.
+  - - Summary
+    - Counts of controls, evidence and tools, and how well controls fit each framework.
+  - - Controls
+    - 'The 35 controls: statement, how to verify, evidence, and framework references and fit.'
+  - - Evidence
+    - The evidence artefacts an auditor would look for, and the controls each serves.
+  - - Test report format
+    - What every technical test report (fairness, truth, security and so on) should contain.
+  - - Verification tools
+    - Third-party tools that can help verify a control. Listing is not endorsement.
+  - - Mappings
+    - Every control-to-framework link, one per row. Best for filtering and pivoting.
+  - - Links
+    - Control-to-evidence links, one pair per row.
+  - - Coverage
+    - Every requirement in each framework, the controls that answer it, and any gap.
+  - - Sources and checks
+    - Version, licence, citation, sources, dates and what is not covered.
+- heading: Reading the IDs and ratings
+  rows:
+  - - Control IDs
+    - ACM, then the MASTER-AI domain letter, then a number. For example ACM-T1 is the first Trusted Data
+      control. IDs are never renumbered or reused, so they are safe to cite.
+  - - MASTER-AI domains
+    - M Model Lifecycle · A Algorithm Explainability · S Supply Chain · T Trusted Data · E Engaged Humans
+      · R Risk Management.
+  - - Fit of control to framework
+    - 'Full: the control answers the framework area on its own. Partial: it answers part, and Coverage
+      says what else is needed. None: the framework asks for something the control does not address.'
+  - - Coverage rating
+    - Met, Met (provisional) or Not rated. Provisional means the mapping is drafted from secondary summaries
+      and still to be checked against the primary text.
+- heading: Frameworks covered
+  rows:
+  - - EU AI Act
+    - Regulation (EU) 2024/1689, as amended by Regulation 2026/1744 (dates in Sources and checks).
+  - - NIST AI RMF 1.0
+    - Govern, Map, Measure and Manage subcategories.
+  - - ISO/IEC 42001:2023
+    - Reference IDs only. Check clause content against a licensed copy.
+  - - Singapore
+    - Voluntary guidance, mapped at area level.
+  - - EU Product Liability Directive
+    - Directive (EU) 2024/2853, mapped from the Official Journal text.
+- heading: Licence, citation and links
+  rows:
+  - - Licence
+    - CC BY 4.0. Free to use, adapt and build on commercially, with attribution.
+  - - How to cite
+    - 'Azoth: AI Compliance Mapping, version {version}, Alchemy Consulting. https://doi.org/10.5281/zenodo.25105762'
+  - - Product page
+    - https://alchemy.consulting/ai-compliance-mapping
+  - - Source and releases
+    - https://github.com/PsiDai/ai-compliance-mapping
+  - - MCP server (read-only)
+    - https://mcp.alchemy.consulting/mcp
+  - - Feedback
+    - Spotted a gap or a wrong mapping? Open an issue or discussion on GitHub. Early reader input shapes
+      the next release.
