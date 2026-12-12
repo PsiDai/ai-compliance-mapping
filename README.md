@@ -2,6 +2,8 @@
 
 [![Azoth AI compliance mapping](https://img.shields.io/badge/Azoth-AI_compliance-c8a84b?labelColor=1a1030&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTg0YiI%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDQiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSAzMEg4NUw1MCA5MFoiLz48L2c%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iOSIgZmlsbD0iI2M4YTg0YiIvPjwvc3ZnPgo%3D)](https://alchemy.consulting/ai-compliance-mapping)
 
+[![Code: Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-blue.svg)](LICENSE) [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC_BY_4.0-lightgrey.svg)](LICENSE-DATA)
+
 [![MCP status](https://mcpi.app/servers/azoth-ai-compliance-mapping/badge.svg)](https://mcpi.app/servers/azoth-ai-compliance-mapping) [![Azoth AI Compliance Mapping MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.PsiDai/azoth/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.PsiDai/azoth)
 
 One minimum set of AI controls, mapped to the frameworks and regulation that ask for them, with the evidence that proves each one.
