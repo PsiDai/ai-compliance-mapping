@@ -4,7 +4,7 @@
 
 [![Code: Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-blue.svg)](LICENSE) [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC_BY_4.0-lightgrey.svg)](LICENSE-DATA)
 
-[![MCP status](https://mcpi.app/servers/azoth-ai-compliance-mapping/badge.svg)](https://mcpi.app/servers/azoth-ai-compliance-mapping) [![Azoth AI Compliance Mapping MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.PsiDai/azoth/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.PsiDai/azoth)
+[![MCP status](https://mcpi.app/servers/azoth-ai-compliance-mapping/badge.svg)](https://mcpi.app/servers/azoth-ai-compliance-mapping) [![Azoth AI Compliance Mapping MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.PsiDai/azoth/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.PsiDai/azoth) [![MCP Toplist](https://mcptoplist.com/badge/io.github.PsiDai%2Fazoth.svg)](https://mcptoplist.com/server/io.github.PsiDai%2Fazoth)
 
 One minimum set of AI controls, mapped to the frameworks and regulation that ask for them, with the evidence that proves each one.
 
