@@ -21,7 +21,7 @@ const refsOf = (c, framework) => (Array.isArray(c[framework]) ? c[framework] : c
 
 function buildServer() {
   const server = new McpServer({ name: "azoth", version: about.version });
-  const annotations = { readOnlyHint: true, openWorldHint: false };
+  const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
   server.registerTool(
     "list_controls",
