@@ -121,8 +121,21 @@ function buildServer() {
   return server;
 }
 
-export default {
-  async fetch(request) {
+// Open CORS: the server is public, read-only and uses no cookies or credentials, so browser-based MCP clients may call it.
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID",
+  "Access-Control-Expose-Headers": "Mcp-Session-Id",
+  "Access-Control-Max-Age": "86400",
+};
+const withCors = (res) => {
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(CORS)) out.headers.set(k, v);
+  return out;
+};
+
+async function handle(request) {
     const url = new URL(request.url);
     if (url.pathname !== "/mcp") {
       return new Response(`Azoth MCP server ${about.version}. Connect your client to /mcp\n`, { status: url.pathname === "/" ? 200 : 404 });
@@ -131,5 +144,11 @@ export default {
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     await buildServer().connect(transport);
     return transport.handleRequest(request);
+}
+
+export default {
+  async fetch(request) {
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+    return withCors(await handle(request));
   },
 };
