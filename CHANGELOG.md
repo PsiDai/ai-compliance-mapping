@@ -1,8 +1,24 @@
 # Changelog
 
+## 0.3.2 (2026-12-12)
+
+Why: so that anyone opening the download knows where to start and what has changed between releases.
+
+- New Overview tab at the front of the workbook: what Azoth is, where to start, a tab guide and how to cite it
+- New Changelog tab, built from this file
+- MCP server: server card and AI catalog added, browser access (CORS) enabled, and clearer tool descriptions
+- No changes to controls, evidence or mappings
+
+## 0.3.1 (2026-12-11)
+
+Why: to give the release a citable, permanent record.
+
+- Added CITATION.cff with author ORCID and abstract, and archived the release on Zenodo with a DOI
+- No changes to controls, evidence or mappings
+
 ## 0.3.0 (2026-12-11)
 
-Reverse coverage check: every requirement listed in `data/requirements.yaml` now has at least one control.
+Why: a reverse coverage check, so that every requirement listed in `data/requirements.yaml` has at least one control.
 
 - Controls broadened, including recall practice from automotive: version traceability, an agreed ladder from warning to withdrawal, confirmation that fixes land, and review of affected decisions. No controls added
 - The incident register (ACM-EV-24) is now a defect and incident log, used from testing onwards and checked at go-live
@@ -19,7 +35,7 @@ Reverse coverage check: every requirement listed in `data/requirements.yaml` now
 
 ## 0.2.0 (2026-12-10)
 
-First public draft.
+Why: first public draft, for comment.
 
 - 35 controls in six MASTER-AI domains, with how to verify each one
 - 30 evidence artefacts and a test report format

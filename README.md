@@ -53,7 +53,7 @@ The badge says that you use Azoth. It does not mean certified or compliant, and 
 
 ## How to cite
 
-> Azoth: AI Compliance Mapping, version 0.3.0, Alchemy Consulting. https://alchemy.consulting/ai-compliance-mapping
+> Azoth: AI Compliance Mapping, version 0.3.2, Alchemy Consulting. https://alchemy.consulting/ai-compliance-mapping
 
 ## Important
 
