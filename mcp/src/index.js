@@ -124,7 +124,7 @@ function buildServer() {
 // Open CORS: the server is public, read-only and uses no cookies or credentials, so browser-based MCP clients may call it.
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID",
   "Access-Control-Expose-Headers": "Mcp-Session-Id",
   "Access-Control-Max-Age": "86400",
@@ -140,12 +140,48 @@ const withCors = (res) => {
 const ICON_URL = "https://alchemy.consulting/assets/azoth-icon.png";
 const ICON_PATHS = new Set(["/favicon.ico", "/favicon.png", "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"]);
 
+const SITE = "https://alchemy.consulting";
+const SERVER_CARD = () => ({
+  $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  name: "io.github.PsiDai/azoth",
+  title: "Azoth AI Compliance Mapping",
+  version: about.version,
+  description: "Read-only AI governance crosswalk: EU AI Act, NIST AI RMF and ISO 42001 mapped to 35 controls.",
+  websiteUrl: SITE + "/ai-compliance-mapping",
+  repository: { url: "https://github.com/PsiDai/ai-compliance-mapping", source: "github" },
+  icons: [{ src: SITE + "/assets/azoth-icon.png", mimeType: "image/png", sizes: ["512x512"] }],
+  remotes: [{ type: "streamable-http", url: "https://mcp.alchemy.consulting/mcp" }],
+});
+const AI_CATALOG = () => ({
+  specVersion: "1.0",
+  host: { displayName: "Alchemy Consulting Services Limited", documentationUrl: SITE + "/ai-compliance-mapping", logoUrl: SITE + "/assets/azoth-icon.png" },
+  entries: [{
+    identifier: "urn:air:alchemy.consulting:mcp:azoth",
+    displayName: "Azoth AI Compliance Mapping",
+    type: "application/mcp-server-card+json",
+    description: "Read-only AI governance crosswalk MCP server.",
+    tags: ["ai-governance", "compliance", "eu-ai-act", "nist-ai-rmf", "iso-42001"],
+    url: "https://mcp.alchemy.consulting/mcp/server-card",
+  }],
+});
+
 async function handle(request) {
     const url = new URL(request.url);
   if (ICON_PATHS.has(url.pathname)) {
     const icon = await fetch(ICON_URL, { cf: { cacheTtl: 86400, cacheEverything: true } });
     if (!icon.ok) return new Response("Icon unavailable", { status: 502 });
     return new Response(icon.body, { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400" } });
+  }
+  if (url.pathname === "/mcp/server-card" || url.pathname === "/.well-known/ai-catalog.json" || url.pathname === "/.well-known/ard.json") {
+    if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD, OPTIONS" } });
+    const isCard = url.pathname === "/mcp/server-card";
+    const doc = isCard ? SERVER_CARD() : AI_CATALOG();
+    return new Response(request.method === "HEAD" ? null : JSON.stringify(doc, null, 2), {
+      headers: {
+        "Content-Type": isCard ? "application/mcp-server-card+json" : "application/ai-catalog+json",
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
   }
   if (url.pathname === "/") {
     const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Azoth MCP server</title><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body><p>Azoth MCP server ' + about.version + '. Connect your client to /mcp</p></body></html>';
