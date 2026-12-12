@@ -135,9 +135,23 @@ const withCors = (res) => {
   return out;
 };
 
+// The Azoth icon, served at the usual favicon paths so services that look up this host
+// pick it up instead of falling back to the main site favicon.
+const ICON_URL = "https://alchemy.consulting/assets/azoth-icon.png";
+const ICON_PATHS = new Set(["/favicon.ico", "/favicon.png", "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"]);
+
 async function handle(request) {
     const url = new URL(request.url);
-    if (url.pathname !== "/mcp") {
+  if (ICON_PATHS.has(url.pathname)) {
+    const icon = await fetch(ICON_URL, { cf: { cacheTtl: 86400, cacheEverything: true } });
+    if (!icon.ok) return new Response("Icon unavailable", { status: 502 });
+    return new Response(icon.body, { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400" } });
+  }
+  if (url.pathname === "/") {
+    const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Azoth MCP server</title><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body><p>Azoth MCP server ' + about.version + '. Connect your client to /mcp</p></body></html>';
+    return new Response(page, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  }
+  if (url.pathname !== "/mcp") {
       return new Response(`Azoth MCP server ${about.version}. Connect your client to /mcp\n`, { status: url.pathname === "/" ? 200 : 404 });
     }
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
