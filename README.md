@@ -1,6 +1,6 @@
 # <img src="assets/azoth-mark.svg" width="28" height="28" alt=""> Azoth: AI Compliance Mapping
 
-[![Azoth AI compliance mapping](https://img.shields.io/badge/Azoth-AI_compliance-c8a84b?labelColor=1a1030&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTg0YiI%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDQiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSAzMEg4NUw1MCA5MFoiLz48L2c%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iOSIgZmlsbD0iI2M4YTg0YiIvPjwvc3ZnPgo%3D)](https://alchemy.consulting/ai-compliance-mapping)
+[![Azoth AI compliance mapping](https://img.shields.io/badge/Azoth-AI_compliance-c8a84b?labelColor=1a1030&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTg0YiI%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDQiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSAzMEg4NUw1MCA5MFoiLz48L2c%2BPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iOSIgZmlsbD0iI2M4YTg0YiIvPjwvc3ZnPgo%3D)](https://alchemy.consulting/ai-compliance-mapping) [![MCP status](https://mcpi.app/servers/azoth-ai-compliance-mapping/badge.svg)](https://mcpi.app/servers/azoth-ai-compliance-mapping)
 
 One minimum set of AI controls, mapped to the frameworks and regulation that ask for them, with the evidence that proves each one.
 
