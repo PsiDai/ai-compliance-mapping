@@ -1,6 +1,10 @@
 """Builds the workbook, CSVs and JSON from data/. Output goes to dist/ and is never edited by hand."""
-import csv, json
+import csv, json, re
 from openpyxl import Workbook
+from openpyxl.drawing.image import Image
+from openpyxl.drawing.spreadsheet_drawing import OneCellAnchor, AnchorMarker
+from openpyxl.drawing.xdr import XDRPositiveSize2D
+import yaml
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 from model import load, ROOT, FRAMEWORKS, coverage
@@ -8,6 +12,69 @@ from model import load, ROOT, FRAMEWORKS, coverage
 REPO = "https://github.com/PsiDai/ai-compliance-mapping"
 HOME = "https://alchemy.consulting/ai-compliance-mapping"
 LICENCE = "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+
+INK, GOLD = "120D1E", "C9A227"
+
+def changelog_rows():
+    """One row per change, read from CHANGELOG.md so there is a single source."""
+    out, prev = [], None
+    blocks = re.split(r"^## ", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), flags=re.M)[1:]
+    for block in reversed(blocks):
+        lines = [l.strip() for l in block.splitlines() if l.strip()]
+        ver, date = re.match(r"([\d.]+) \((.+)\)", lines[0]).groups()
+        parts = [int(x) for x in ver.split(".")]
+        kind = "First release" if prev is None else "Major" if parts[0] > prev[0] else "Minor" if parts[1] > prev[1] else "Patch"
+        prev = parts
+        why = " ".join(l[5:] for l in lines if l.startswith("Why: ")).replace("`", "")
+        changes = [l[2:].replace("`", "") for l in lines if l.startswith("- ")]
+        out.insert(0, [[ver, date, kind, c, why] for c in changes])
+    return [r for release in out for r in release]
+
+def overview(ws, version, counts):
+    o = yaml.safe_load((ROOT / "data" / "overview.yaml").read_text(encoding="utf-8"))
+    ws.sheet_view.showGridLines = False
+    ws.sheet_properties.tabColor = GOLD
+    for col, w in zip("ABCD", (3, 30, 95, 3)):
+        ws.column_dimensions[col].width = w
+
+    def band(row, text, height, fill, **font):
+        ws.merge_cells(f"B{row}:C{row}")
+        c = ws.cell(row, 2, text)
+        c.font = Font(name="Arial", **font)
+        c.alignment = Alignment(vertical="center", wrap_text=True, indent=1 if fill == GOLD else 0)
+        for col in (2, 3):
+            ws.cell(row, col).fill = PatternFill("solid", fgColor=fill)
+        ws.row_dimensions[row].height = height
+
+    band(1, "       " + o["title"], 44, INK, size=20, bold=True, color="FFFFFF")
+    band(2, o["strapline"], 30, GOLD, size=11, italic=True, color=INK)
+    ws.row_dimensions[3].height = 8
+    row = 4
+    for s in o["sections"]:
+        band(row, s["heading"], 20, INK, size=11, bold=True, color="FFFFFF")
+        row += 1
+        for label, text in s["rows"]:
+            text = text.replace("{version}", version)
+            a, b = ws.cell(row, 2, label), ws.cell(row, 3, counts if text == "{counts}" else text)
+            link = f"#'{label}'!A1" if s.get("kind") == "tabs" else text if text.startswith("https://") else None
+            if link:
+                a.hyperlink = link
+            a.font = Font(name="Arial", size=10, bold=True, color="0563C1" if link else INK)
+            b.font = Font(name="Arial", size=10)
+            for c in (a, b):
+                c.alignment = Alignment(wrap_text=True, vertical="top")
+            lines = -(-len(text) // 100) if text != "{counts}" else 1
+            ws.row_dimensions[row].height = 18 if lines < 2 else 8 + 12 * lines
+            row += 1
+        ws.row_dimensions[row].height = 8
+        row += 1
+    ws.cell(row, 2, o["footer"]).font = Font(name="Arial", size=9, italic=True, color="666666")
+    ws.merge_cells(f"B{row}:C{row}")
+    img = Image(ROOT / "assets" / "azoth-icon.png")
+    img.width = img.height = 34
+    img.anchor = OneCellAnchor(_from=AnchorMarker(col=1, colOff=95250, row=0, rowOff=57150),
+                               ext=XDRPositiveSize2D(323850, 323850))
+    ws.add_image(img)
 
 def sheet(ws, head, data, widths, freeze="D2"):
     ws.append(head)
@@ -92,7 +159,13 @@ def main():
            ["How to cite", f"Azoth: AI Compliance Mapping, version {about['version']}, Alchemy Consulting. {HOME}"]]
     src += [[r["item"], r["detail"]] for r in about["sources_and_checks"]]
     sheet(wb.create_sheet("Sources and checks"), ["Item", "Detail"], src, [28, 125], "B2")
+    counts = (f'=COUNTA(Controls!B2:B{n})&" controls, "&COUNTA(Evidence!A2:A{len(evr)+1})&" evidence artefacts and "'
+              f'&COUNTA(\'Verification tools\'!A2:A{len(tools)+1})&" verification tools, mapped to "&COUNTA(Mappings!A2:A{len(maps)+1})&" framework references."')
+    overview(wb.create_sheet("Overview", 0), about["version"], counts)
+    sheet(wb.create_sheet("Changelog", 1), ["Version", "Date", "Type", "What changed", "Why"], changelog_rows(), [10, 13, 14, 95, 55], "B2")
+    wb.active = 0
     for s in wb:
+        s.sheet_view.tabSelected = s.title == "Overview"
         s.page_setup.orientation = "landscape"
         s.sheet_properties.pageSetUpPr.fitToPage = True
         s.page_setup.fitToHeight = 0
