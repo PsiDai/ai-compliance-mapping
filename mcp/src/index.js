@@ -27,7 +27,7 @@ function buildServer() {
     "list_controls",
     {
       title: "List AI controls",
-      description: "List Azoth AI controls, optionally by MASTER-AI domain letter (M, A, S, T, E, R) or a keyword.",
+      description: "Browse or search the Azoth control catalogue: see which controls exist, optionally filtered by MASTER-AI domain letter (M, A, S, T, E, R) or a keyword. Returns control IDs, names and statements only. To start from a framework requirement use map_from_requirement; for full detail on one control use get_control.",
       inputSchema: { domain: z.enum(["M", "A", "S", "T", "E", "R"]).optional(), query: z.string().max(100).optional() },
       annotations: { ...annotations, title: "List AI controls" },
     },
@@ -63,7 +63,7 @@ function buildServer() {
     {
       title: "Map a requirement to controls",
       description:
-        "Find the controls mapped to a requirement. Examples: eu_ai_act '14'; nist_ai_rmf 'MEASURE 2.11' or 'GOVERN 1'; iso_42001 'A.6'; eu_pld '10'.",
+        "Use this when you hold a specific framework requirement and need the Azoth controls that address it. Give a framework and reference, e.g. eu_ai_act '14'; nist_ai_rmf 'MEASURE 2.11' or 'GOVERN 1'; iso_42001 'A.6'; eu_pld '10'. Returns the mapped controls. To browse controls without a requirement use list_controls; for full detail on a control use get_control.",
       inputSchema: { framework: z.enum(FW), reference: z.string().min(1).max(40) },
       annotations: { ...annotations, title: "Map a requirement to controls" },
     },
@@ -104,7 +104,7 @@ function buildServer() {
     "find_verification_tools",
     {
       title: "Find verification tools",
-      description: "Find tools that help verify a control, or search tools by keyword. A listing is not a test or endorsement.",
+      description: "Find third-party tools that can help verify a control, or search all listed tools by keyword. Give a control_id for tools tied to that control, or a query to search. For how to verify the control itself, or its mappings and evidence, use get_control. A listing is not a test or endorsement.",
       inputSchema: { control_id: z.string().max(20).optional(), query: z.string().max(100).optional() },
       annotations: { ...annotations, title: "Find verification tools" },
     },
