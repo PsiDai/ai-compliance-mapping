@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 (2026-12-13)
+
+Why: so that an AI assistant using the server finds the right control from plain words, and can discover what the server covers without guessing.
+
+- MCP server: new `list_frameworks` tool, giving each framework's version, type, how references are written and which references have mapped controls
+- MCP server: `list_controls` search now matches common terms as well as control wording, and every word of the query must match. For example "bias" now finds Fairness testing and correction, and "human in the loop" finds Human oversight design
+- MCP server: `get_evidence` can now be searched by keyword
+- MCP server: clearer tool descriptions. `get_control` now says its evidence and tools are a summary and points to `get_evidence` and `find_verification_tools`
+- New data file `data/keywords.yaml` holding the search terms for each control
+- No changes to controls, evidence or mappings
+
 ## 0.3.2 (2026-12-12)
 
 Why: so that anyone opening the download knows where to start and what has changed between releases.

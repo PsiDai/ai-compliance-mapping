@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def load():
     return {n: yaml.safe_load((ROOT / "data" / f"{n}.yaml").read_text(encoding="utf-8"))
-            for n in ("controls", "evidence", "frameworks", "tools", "about", "requirements", "assessment")}
+            for n in ("controls", "evidence", "frameworks", "tools", "about", "requirements", "assessment", "keywords")}
 
 def coverage(d):
     """For each required reference, the controls that answer it."""

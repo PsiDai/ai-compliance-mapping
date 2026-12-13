@@ -130,3 +130,35 @@ eu_pld_titles:
   '11': Exemption from liability
   '12': Liability of multiple economic operators
   '17': Expiry period
+# What each framework is and how its references are written. Used by the MCP tool list_frameworks.
+catalogue:
+  eu_ai_act:
+    name: EU AI Act
+    source: Regulation (EU) 2024/1689, as amended
+    type: Binding law
+    reference_format: Article number, for example 14. Articles added by amendment carry a letter, for example 4a.
+    examples: ['14', '9', 4a]
+  nist_ai_rmf:
+    name: NIST AI RMF
+    source: NIST AI Risk Management Framework 1.0
+    type: Voluntary framework
+    reference_format: Function and number, for example MEASURE 2.11. A function or category such as GOVERN 1 matches everything under it.
+    examples: [MEASURE 2.11, GOVERN 1, MAP 3.2]
+  iso_42001:
+    name: ISO/IEC 42001
+    source: ISO/IEC 42001:2023 Annex A
+    type: Certifiable management system standard
+    reference_format: Annex A control, for example A.6.2.2. A group such as A.6 matches everything under it.
+    examples: [A.6.2.2, A.4, A.8]
+  singapore:
+    name: Singapore frameworks
+    source: Model AI Governance Framework 2020, Generative AI 2024 and Agentic AI 2026
+    type: Voluntary guidance
+    reference_format: A code, K1 to K4 (2020), G1 to G7 (Generative AI 2024) or D1 to D4 (Agentic AI 2026).
+    examples: [K1, G5, D3]
+  eu_pld:
+    name: EU Product Liability Directive
+    source: Directive (EU) 2024/2853
+    type: Binding law (liability regime)
+    reference_format: Article number, for example 10.
+    examples: ['7', '10', '11']
