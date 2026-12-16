@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.4.1 (2026-12-16)
 
+Why: so that directories reading the MCP Registry show the Azoth icon, and so that an AI assistant can see what every tool argument means.
+
+- Registry entry (`server.json`): icon added
+- MCP server: every tool argument now has a description
 - New agent skill `skills/azoth-ai-compliance-mapping/SKILL.md`: how an AI assistant should use the Azoth tools to go from a requirement to evidence. No changes to controls, evidence, mappings or the server.
 
 ## 0.4.0 (2026-12-13)

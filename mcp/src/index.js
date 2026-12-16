@@ -32,7 +32,7 @@ function buildServer() {
     {
       title: "List AI controls",
       description: "Browse or search the Azoth control catalogue: see which controls exist, optionally filtered by MASTER-AI domain letter (M, A, S, T, E, R) or a keyword. Search in English plain language: it matches control names, statements and common terms (for example bias, human in the loop, hallucination, GDPR), and every word you give must match. Returns control IDs, names and statements only. To start from a framework requirement use map_from_requirement; for full detail on one control use get_control.",
-      inputSchema: { domain: z.enum(["M", "A", "S", "T", "E", "R"]).optional(), query: z.string().max(100).optional().describe("English words, e.g. 'bias' or 'human oversight'") },
+      inputSchema: { domain: z.enum(["M", "A", "S", "T", "E", "R"]).optional().describe("MASTER-AI domain letter: M Model Lifecycle, A Algorithm Explainability, S Supply Chain, T Trusted Data, E Engaged Humans, R Risk Management"), query: z.string().max(100).optional().describe("English words, e.g. 'bias' or 'human oversight'") },
       annotations: { ...annotations, title: "List AI controls" },
     },
     ({ domain, query }) => {
@@ -64,7 +64,7 @@ function buildServer() {
     {
       title: "List frameworks",
       description: "List the frameworks Azoth maps to (EU AI Act, NIST AI RMF, ISO/IEC 42001, Singapore, EU Product Liability Directive): version, type, how references are written, examples and how many controls map to each. Give a framework to also get every reference that has a mapped control. Use this first to find the framework value and reference format that map_from_requirement expects.",
-      inputSchema: { framework: z.enum(FW).optional() },
+      inputSchema: { framework: z.enum(FW).optional().describe("Framework key, e.g. eu_ai_act. Omit to list all frameworks; give one to also list every reference that has a mapped control") },
       annotations: { ...annotations, title: "List frameworks" },
     },
     ({ framework }) => {
@@ -87,7 +87,7 @@ function buildServer() {
       title: "Map a requirement to controls",
       description:
         "Use this when you hold a specific framework requirement and need the Azoth controls that address it. Give a framework and reference, e.g. eu_ai_act '14'; nist_ai_rmf 'MEASURE 2.11' or 'GOVERN 1'; iso_42001 'A.6'; eu_pld '10'. Returns the mapped controls. To browse controls without a requirement use list_controls; for full detail on a control use get_control.",
-      inputSchema: { framework: z.enum(FW), reference: z.string().min(1).max(40) },
+      inputSchema: { framework: z.enum(FW).describe("Framework key: eu_ai_act, nist_ai_rmf, iso_42001, singapore or eu_pld"), reference: z.string().min(1).max(40).describe("Requirement reference in that framework's format, e.g. '14', 'MEASURE 2.11', 'A.6', 'K1'. Use list_frameworks for the format") },
       annotations: { ...annotations, title: "Map a requirement to controls" },
     },
     ({ framework, reference }) => {
@@ -108,7 +108,7 @@ function buildServer() {
     {
       title: "Get audit evidence",
       description: "Get evidence artefacts and what an auditor would look for. Give a control ID, an evidence ID, a keyword query (for example 'register', 'test report', 'consent'), or none for all. Filters combine.",
-      inputSchema: { control_id: z.string().max(20).optional(), evidence_id: z.string().max(20).optional(), query: z.string().max(100).optional().describe("English words matched against the artefact name and what an auditor looks for") },
+      inputSchema: { control_id: z.string().max(20).optional().describe("Control ID, e.g. ACM-M1, to list that control's evidence"), evidence_id: z.string().max(20).optional().describe("Evidence artefact ID to fetch one artefact"), query: z.string().max(100).optional().describe("English words matched against the artefact name and what an auditor looks for") },
       annotations: { ...annotations, title: "Get audit evidence" },
     },
     ({ control_id, evidence_id, query }) => {
@@ -129,7 +129,7 @@ function buildServer() {
     {
       title: "Find verification tools",
       description: "Find third-party tools that can help verify a control, or search all listed tools by keyword. Give a control_id for tools tied to that control, or a query to search. For how to verify the control itself, or its mappings and evidence, use get_control. A listing is not a test or endorsement.",
-      inputSchema: { control_id: z.string().max(20).optional(), query: z.string().max(100).optional() },
+      inputSchema: { control_id: z.string().max(20).optional().describe("Control ID, e.g. ACM-M1, to list tools tied to that control"), query: z.string().max(100).optional().describe("English words matched against tool names and descriptions, e.g. 'bias' or 'logging'") },
       annotations: { ...annotations, title: "Find verification tools" },
     },
     ({ control_id, query }) => {

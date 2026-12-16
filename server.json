@@ -3,8 +3,15 @@
   "name": "io.github.PsiDai/azoth",
   "title": "Azoth AI Compliance Mapping",
   "description": "AI controls and audit evidence mapped to the EU AI Act, ISO 42001, NIST AI RMF and more.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "websiteUrl": "https://alchemy.consulting/ai-compliance-mapping",
+  "icons": [
+    {
+      "src": "https://alchemy.consulting/assets/azoth-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/PsiDai/ai-compliance-mapping",
     "source": "github"

@@ -1,5 +1,5 @@
 # Version, report format and sources. Change version and date for each release.
-version: 0.4.0
+version: 0.4.1
 date: '2026-12-13'
 status: Draft for comment
 report_format:
