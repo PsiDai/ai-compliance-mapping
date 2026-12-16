@@ -34,6 +34,7 @@ Every mapping carries a fit rating or note and a check status.
 - **Workbook and CSV files:** from [Releases](https://github.com/PsiDai/ai-compliance-mapping/releases)
 - **Data:** the YAML files in [`data/`](data/) are the single source of truth
 - **MCP server:** `https://mcp.alchemy.consulting/mcp` (read-only, no sign-in); code in [`mcp/`](mcp/)
+- **Agent skill:** [`skills/azoth-ai-compliance-mapping/SKILL.md`](skills/azoth-ai-compliance-mapping/SKILL.md) tells an AI assistant how to go from a requirement to evidence using the server's tools
 
 ## Build it yourself
 
