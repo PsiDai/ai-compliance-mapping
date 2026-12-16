@@ -8,7 +8,7 @@
 
 One minimum set of AI controls, mapped to the frameworks and regulation that ask for them, with the evidence that proves each one.
 
-**Status:** version 0.3, a draft for comment. Not yet reviewed enough to rely on.
+**Status:** version 0.4.1, a draft for comment. Not yet reviewed enough to rely on.
 
 Home: <https://alchemy.consulting/ai-compliance-mapping>
 
@@ -56,7 +56,7 @@ The badge says that you use Azoth. It does not mean certified or compliant, and 
 
 ## How to cite
 
-> Azoth: AI Compliance Mapping, version 0.3.2, Alchemy Consulting. https://alchemy.consulting/ai-compliance-mapping
+> Azoth: AI Compliance Mapping, version 0.4.1, Alchemy Consulting. https://alchemy.consulting/ai-compliance-mapping
 
 ## Important
 
