@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New agent skill `skills/azoth-ai-compliance-mapping/SKILL.md`: how an AI assistant should use the Azoth tools to go from a requirement to evidence. No changes to controls, evidence, mappings or the server.
+
 ## 0.4.0 (2026-12-13)
 
 Why: so that an AI assistant using the server finds the right control from plain words, and can discover what the server covers without guessing.
